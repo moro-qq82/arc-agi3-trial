@@ -1,0 +1,532 @@
+{
+  "agent": "agent_a_v1",
+  "seed": 0,
+  "budget_mult": 10000.0,
+  "max_actions": 3000,
+  "overall_score": 0.2707124803301582,
+  "games": [
+    {
+      "game_id": "lf52-271a04aa",
+      "score": 0.0,
+      "levels_completed": 0,
+      "total_actions": 1493,
+      "resets": 22,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": false,
+          "actions": 1493,
+          "baseline": 32,
+          "score": 0.0
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 0,
+          "baseline": 81,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 60,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 71,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 205,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 148,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 244,
+          "score": 0.0
+        },
+        {
+          "level": 8,
+          "completed": false,
+          "actions": 0,
+          "baseline": 109,
+          "score": 0.0
+        },
+        {
+          "level": 9,
+          "completed": false,
+          "actions": 0,
+          "baseline": 164,
+          "score": 0.0
+        },
+        {
+          "level": 10,
+          "completed": false,
+          "actions": 0,
+          "baseline": 225,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "lp85-305b61c3",
+      "score": 2.0191414432056547,
+      "levels_completed": 2,
+      "total_actions": 1327,
+      "resets": 7,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 20,
+          "baseline": 17,
+          "score": 72.24999999999999
+        },
+        {
+          "level": 2,
+          "completed": true,
+          "actions": 811,
+          "baseline": 38,
+          "score": 0.21954597770179152
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 496,
+          "baseline": 31,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 16,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 41,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 60,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 26,
+          "score": 0.0
+        },
+        {
+          "level": 8,
+          "completed": false,
+          "actions": 0,
+          "baseline": 159,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "score": 0.0017961777634083558,
+      "levels_completed": 1,
+      "total_actions": 1189,
+      "resets": 9,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 981,
+          "baseline": 22,
+          "score": 0.050292977375433964
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 208,
+          "baseline": 123,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 73,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 84,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 96,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 192,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 186,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "m0r0-492f87ba",
+      "score": 0.10298236941835558,
+      "levels_completed": 1,
+      "total_actions": 880,
+      "resets": 5,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 204,
+          "baseline": 30,
+          "score": 2.162629757785467
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 676,
+          "baseline": 111,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 203,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 26,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 500,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 237,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "r11l-495a7899",
+      "score": 0.04103263196357253,
+      "levels_completed": 1,
+      "total_actions": 1206,
+      "resets": 43,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 237,
+          "baseline": 22,
+          "score": 0.861685271235023
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 969,
+          "baseline": 33,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 51,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 26,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 52,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 49,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "re86-8af5384d",
+      "score": 0.00036634591239468315,
+      "levels_completed": 1,
+      "total_actions": 2609,
+      "resets": 25,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 2264,
+          "baseline": 26,
+          "score": 0.013188452846208594
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 345,
+          "baseline": 42,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 86,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 108,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 189,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 139,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 424,
+          "score": 0.0
+        },
+        {
+          "level": 8,
+          "completed": false,
+          "actions": 0,
+          "baseline": 241,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "s5i5-18d95033",
+      "score": 0.00038087437787979127,
+      "levels_completed": 1,
+      "total_actions": 2191,
+      "resets": 36,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 1708,
+          "baseline": 20,
+          "score": 0.013711477603672485
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 483,
+          "baseline": 89,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 106,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 54,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 162,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 38,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 86,
+          "score": 0.0
+        },
+        {
+          "level": 8,
+          "completed": false,
+          "actions": 0,
+          "baseline": 83,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "sb26-7fbdac44",
+      "score": 0.0,
+      "levels_completed": 0,
+      "total_actions": 1456,
+      "resets": 7,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.0,
+      "levels": [
+        {
+          "level": 1,
+          "completed": false,
+          "actions": 1456,
+          "baseline": 18,
+          "score": 0.0
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 0,
+          "baseline": 28,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 18,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 19,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 31,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 23,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 58,
+          "score": 0.0
+        },
+        {
+          "level": 8,
+          "completed": false,
+          "actions": 0,
+          "baseline": 18,
+          "score": 0.0
+        }
+      ]
+    }
+  ]
+}

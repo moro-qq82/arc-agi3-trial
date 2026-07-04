@@ -1,0 +1,253 @@
+{
+  "agent": "agent_a",
+  "seed": 0,
+  "budget_mult": 10000.0,
+  "max_actions": 5000,
+  "overall_score": 0.01440807408246399,
+  "games": [
+    {
+      "game_id": "ft09-0d8bbf25",
+      "score": 0.0,
+      "levels_completed": 0,
+      "total_actions": 5000,
+      "resets": 0,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 3.13,
+      "levels": [
+        {
+          "level": 1,
+          "completed": false,
+          "actions": 5000,
+          "baseline": 43,
+          "score": 0.0
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 0,
+          "baseline": 12,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 23,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 28,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 65,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 37,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "score": 0.018460543258697813,
+      "levels_completed": 1,
+      "total_actions": 5000,
+      "resets": 67,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.45,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 306,
+          "baseline": 22,
+          "score": 0.5168952112435388
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 4694,
+          "baseline": 123,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 73,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 84,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 96,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 192,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 186,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "sp80-589a99af",
+      "score": 0.03917175307115815,
+      "levels_completed": 1,
+      "total_actions": 5000,
+      "resets": 112,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 4.92,
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "actions": 430,
+          "baseline": 39,
+          "score": 0.8226068144943213
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 4570,
+          "baseline": 58,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 25,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 148,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 96,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 152,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "game_id": "su15-1944f8ab",
+      "score": 0.0,
+      "levels_completed": 0,
+      "total_actions": 5000,
+      "resets": 10,
+      "final_state": "NOT_FINISHED",
+      "budget_exceeded": false,
+      "wall_seconds": 1.94,
+      "levels": [
+        {
+          "level": 1,
+          "completed": false,
+          "actions": 5000,
+          "baseline": 22,
+          "score": 0.0
+        },
+        {
+          "level": 2,
+          "completed": false,
+          "actions": 0,
+          "baseline": 42,
+          "score": 0.0
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "actions": 0,
+          "baseline": 26,
+          "score": 0.0
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "actions": 0,
+          "baseline": 115,
+          "score": 0.0
+        },
+        {
+          "level": 5,
+          "completed": false,
+          "actions": 0,
+          "baseline": 36,
+          "score": 0.0
+        },
+        {
+          "level": 6,
+          "completed": false,
+          "actions": 0,
+          "baseline": 31,
+          "score": 0.0
+        },
+        {
+          "level": 7,
+          "completed": false,
+          "actions": 0,
+          "baseline": 8,
+          "score": 0.0
+        },
+        {
+          "level": 8,
+          "completed": false,
+          "actions": 0,
+          "baseline": 40,
+          "score": 0.0
+        },
+        {
+          "level": 9,
+          "completed": false,
+          "actions": 0,
+          "baseline": 41,
+          "score": 0.0
+        }
+      ]
+    }
+  ]
+}
