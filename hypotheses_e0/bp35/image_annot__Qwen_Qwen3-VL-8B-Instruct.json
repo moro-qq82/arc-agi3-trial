@@ -1,0 +1,37 @@
+{
+ "game": "bp35",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.7,
+ "usage": {
+  "prompt_tokens": 3840,
+  "total_tokens": 4287,
+  "completion_tokens": 447,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "11",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 14 (green blocks) by touching them.",
+    "confidence": 0.95,
+    "evidence": "Object 14 appears frequently and is the only color that changes from frame to frame in a way that suggests collection (e.g., disappearing after being touched). The avatar (id 11) is positioned near them, and action 3/4 move the avatar horizontally, which is consistent with collecting objects in a row."
+   },
+   {
+    "description": "Reach and interact with the purple-colored object at the bottom (id 0, color 5) to trigger a level completion.",
+    "confidence": 0.7,
+    "evidence": "The purple object (id 0) is the only object that appears to be at the bottom edge and is not part of the main structure. Its color changes from 5 to 10 in frame Z, suggesting it might be a goal or trigger. The avatar is positioned near it, and action 3/4 move the avatar horizontally, which could be used to reach it."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(id=14)",
+   "rationale": "The avatar (id 11) is currently positioned near objects of color 14 (green blocks), which are the most frequent objects that appear to be collectible. The empirical action statistics show that actions 3 and 4 move the avatar horizontally, which is consistent with reaching these objects. Since the goal is likely to collect all objects of color 14, the next subgoal should be to reach one of them."
+  },
+  "uncertainties": [
+   "The exact winning condition is not clear; it could be collecting all color 14 objects or interacting with the purple object at the bottom.",
+   "The meaning of the 'GAME_OVER' event is not clear; it could be due to failing to collect objects or reaching a dead end."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"11\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 14 (green blocks) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Object 14 appears frequently and is the only color that changes from frame to frame in a way that suggests collection (e.g., disappearing after being touched). The avatar (id 11) is positioned near them, and action 3/4 move the avatar horizontally, which is consistent with collecting objects in a row.\"\n    },\n    {\n      \"description\": \"Reach and interact with the purple-colored object at the bottom (id 0, color 5) to trigger a level completion.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The purple object (id 0) is the only object that appears to be at the bottom edge and is not part of the main structure. Its color changes from 5 to 10 in frame Z, suggesting it might be a goal or trigger. The avatar is positioned near it, and action 3/4 move the avatar horizontally, which could be used to reach it.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(id=14)\",\n    \"rationale\": \"The avatar (id 11) is currently positioned near objects of color 14 (green blocks), which are the most frequent objects that appear to be collectible. The empirical action statistics show that actions 3 and 4 move the avatar horizontally, which is consistent with reaching these objects. Since the goal is likely to collect all objects of color 14, the next subgoal should be to reach one of them.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not clear; it could be collecting all color 14 objects or interacting with the purple object at the bottom.\",\n    \"The meaning of the 'GAME_OVER' event is not clear; it could be due to failing to collect objects or reaching a dead end.\"\n  ]\n}"
+}

@@ -1,0 +1,32 @@
+{
+ "game": "tu93",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.9,
+ "usage": {
+  "prompt_tokens": 7893,
+  "total_tokens": 8265,
+  "completion_tokens": 372,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 2 (blue) and color 14 (green) in a specific order, possibly to form a path or complete a pattern.",
+    "confidence": 0.95,
+    "evidence": "In clear1_pre, the avatar (blue) is at (49,22) and the green object is at (49,28). In clear1_post, the avatar moves to (49,28) and the green object moves to (49,22). In clear2_pre, the avatar is at (49,22) and green is at (49,28). In clear2_post, the avatar moves to (49,28) and green moves to (49,22). This suggests a pattern of swapping or collecting in sequence. The avatar's position changes in a way that suggests it is moving to collect specific objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "OrderedTouch(colors=[2,14])",
+   "rationale": "The pattern of object movement and avatar position changes suggests that the goal is to touch objects in a specific color sequence. The avatar appears to be moving to collect color 2 (blue) and then color 14 (green), or vice versa, in a specific order. The most falsifiable hypothesis is to attempt this sequence."
+  },
+  "uncertainties": [
+   "The avatar's identity is not clear from the observations.",
+   "The exact winning condition is not fully determined, but it likely involves collecting objects in a specific order or pattern."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 2 (blue) and color 14 (green) in a specific order, possibly to form a path or complete a pattern.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In clear1_pre, the avatar (blue) is at (49,22) and the green object is at (49,28). In clear1_post, the avatar moves to (49,28) and the green object moves to (49,22). In clear2_pre, the avatar is at (49,22) and green is at (49,28). In clear2_post, the avatar moves to (49,28) and green moves to (49,22). This suggests a pattern of swapping or collecting in sequence. The avatar's position changes in a way that suggests it is moving to collect specific objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"OrderedTouch(colors=[2,14])\",\n    \"rationale\": \"The pattern of object movement and avatar position changes suggests that the goal is to touch objects in a specific color sequence. The avatar appears to be moving to collect color 2 (blue) and then color 14 (green), or vice versa, in a specific order. The most falsifiable hypothesis is to attempt this sequence.\"\n  },\n  \"uncertainties\": [\n    \"The avatar's identity is not clear from the observations.\",\n    \"The exact winning condition is not fully determined, but it likely involves collecting objects in a specific order or pattern.\"\n  ]\n}"
+}

@@ -1,0 +1,37 @@
+{
+ "game": "lp85",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.9,
+ "usage": {
+  "prompt_tokens": 7707,
+  "total_tokens": 8040,
+  "completion_tokens": 333,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of a specific color (likely the most frequent or the one that triggers level completion).",
+    "confidence": 0.9,
+    "evidence": "Levels are cleared after specific object configurations change (e.g., Frame clear1_pre to clear1_post shows color 5 objects disappearing and color 14 objects appearing, suggesting a color-based collection goal)."
+   },
+   {
+    "description": "Match or align objects of specific colors in a pattern (e.g., forming a line or grid).",
+    "confidence": 0.7,
+    "evidence": "The board layout changes significantly between levels, and objects are often rearranged in a structured way (e.g., Frame clear1_post shows a new grid pattern)."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=14)",
+   "rationale": "In Frame clear1_pre, color 14 objects are present and appear to be the last objects before level completion. In Frame clear1_post, color 5 objects are gone, suggesting color 14 might be the target to collect. This is the most falsifiable hypothesis based on observed changes."
+  },
+  "uncertainties": [
+   "The exact winning condition is not clear; it might involve multiple colors or a specific sequence.",
+   "The avatar's role is unclear; it might be implied by the object interactions or the agent's actions."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of a specific color (likely the most frequent or the one that triggers level completion).\",\n      \"confidence\": 0.9,\n      \"evidence\": \"Levels are cleared after specific object configurations change (e.g., Frame clear1_pre to clear1_post shows color 5 objects disappearing and color 14 objects appearing, suggesting a color-based collection goal).\"\n    },\n    {\n      \"description\": \"Match or align objects of specific colors in a pattern (e.g., forming a line or grid).\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The board layout changes significantly between levels, and objects are often rearranged in a structured way (e.g., Frame clear1_post shows a new grid pattern).\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=14)\",\n    \"rationale\": \"In Frame clear1_pre, color 14 objects are present and appear to be the last objects before level completion. In Frame clear1_post, color 5 objects are gone, suggesting color 14 might be the target to collect. This is the most falsifiable hypothesis based on observed changes.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not clear; it might involve multiple colors or a specific sequence.\",\n    \"The avatar's role is unclear; it might be implied by the object interactions or the agent's actions.\"\n  ]\n}"
+}

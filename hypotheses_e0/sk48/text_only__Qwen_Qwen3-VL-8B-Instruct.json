@@ -1,0 +1,37 @@
+{
+ "game": "sk48",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.5,
+ "usage": {
+  "prompt_tokens": 3126,
+  "total_tokens": 3479,
+  "completion_tokens": 353,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 3, which appear to be collectible items.",
+    "confidence": 0.85,
+    "evidence": "Color 3 objects are small and numerous, and their positions change between frames (e.g., object 16 in Frame B moves to (57,53) in Frame Z), suggesting they are interactable and possibly collectible. Touching them may trigger game progression."
+   },
+   {
+    "description": "Touch all objects of color 0, which may be required to unlock a mechanism.",
+    "confidence": 0.65,
+    "evidence": "Color 0 objects are small and appear in fixed positions (e.g., objects 11 and 12), and their presence persists across frames. Action 7 (which moves objects down) affects them, suggesting they are part of a puzzle."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=3)",
+   "rationale": "Color 3 objects are the most dynamic and appear to be the only ones whose positions change significantly across frames. Since the game has not been cleared yet and the agent has performed many actions, collecting these objects is the most likely subgoal to progress toward the win condition."
+  },
+  "uncertainties": [
+   "The avatar is not clearly identified; it may be implied by the agent's actions.",
+   "The exact win condition is not visible, but it may involve collecting all color 3 objects or triggering a specific sequence."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 3, which appear to be collectible items.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Color 3 objects are small and numerous, and their positions change between frames (e.g., object 16 in Frame B moves to (57,53) in Frame Z), suggesting they are interactable and possibly collectible. Touching them may trigger game progression.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 0, which may be required to unlock a mechanism.\",\n      \"confidence\": 0.65,\n      \"evidence\": \"Color 0 objects are small and appear in fixed positions (e.g., objects 11 and 12), and their presence persists across frames. Action 7 (which moves objects down) affects them, suggesting they are part of a puzzle.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=3)\",\n    \"rationale\": \"Color 3 objects are the most dynamic and appear to be the only ones whose positions change significantly across frames. Since the game has not been cleared yet and the agent has performed many actions, collecting these objects is the most likely subgoal to progress toward the win condition.\"\n  },\n  \"uncertainties\": [\n    \"The avatar is not clearly identified; it may be implied by the agent's actions.\",\n    \"The exact win condition is not visible, but it may involve collecting all color 3 objects or triggering a specific sequence.\"\n  ]\n}"
+}

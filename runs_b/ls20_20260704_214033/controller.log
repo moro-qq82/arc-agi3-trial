@@ -1,0 +1,203 @@
+=== 案B run: game=ls20 model=mock ws=/home/ubuntu/project/arc-agi3-trial/runs_b/ls20_20260704_214033 ===
+[controller] round 1: prompt sent (levels=0, actions=0)
+    [tool] run_command({"cmd": "python3 -c \"import arc_client,helpers; o=arc_client.get_obs(); print(o['state'], o['levels_completed'], o['ava) -> [exit 0]
+NOT_FINISHED 0 [1, 2, 3, 4]
+background=4, objects=18
+  color= 3 size= 892 bbox=(14,8)-(53,49) centroid=(35, 34)
+  color= 5 size= 208 bbox=(0,0)-(3,51) 
+    [tool] run_command({"cmd": "python3 -c \"import arc_client; print(arc_client.act(1).get('action_count'))\""}) -> [exit 0]
+1
+
+    [tool] run_command({"cmd": "python3 verify_world_model.py"}) -> [exit 1]
+transitions checked : 1
+reconstruction fails: 0
+prediction checks   : 1
+prediction fails    : 1
+
+[PRED FAIL @step 1] action={'id': 1, 'x': None, 'y': N
+    [tool] read_file({"path": "verification_report.txt"}) -> 1: transitions checked : 1
+2: reconstruction fails: 0
+3: prediction checks   : 1
+4: prediction fails    : 1
+5: 
+6: [PRED FAIL @step 1] action={'id': 1, 'x': Non
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 2: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 3: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 4: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 5: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 6: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 7: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 8: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 9: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 10: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 11: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 12: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 13: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 14: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 15: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 16: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 17: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 18: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 19: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 20: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 21: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 22: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 23: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 24: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 25: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 26: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 27: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 28: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 29: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 30: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 31: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 32: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 33: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 34: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 35: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 36: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 37: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 38: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 39: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 40: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 41: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 42: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 43: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 44: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 45: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 46: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 47: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 48: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 49: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 50: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 51: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 52: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 53: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 54: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 55: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 56: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 57: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 58: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 59: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] round 60: prompt sent (levels=0, actions=1)
+    [agent done] Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] agent yielded: Mock run complete: pipeline (server/tools/verifier) is wired up.
+[controller] report -> /home/ubuntu/project/arc-agi3-trial/runs_b/ls20_20260704_214033/run_report.json

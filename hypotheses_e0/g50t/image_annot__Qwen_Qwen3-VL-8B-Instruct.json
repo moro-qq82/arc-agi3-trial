@@ -1,0 +1,37 @@
+{
+ "game": "g50t",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.0,
+ "usage": {
+  "prompt_tokens": 2956,
+  "total_tokens": 3331,
+  "completion_tokens": 375,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 9 (the most frequent color, appearing in multiple objects) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "Color 9 appears in 7 objects across frames A, B, and Z. The board state changes suggest objects are being moved or collected. The agent has performed 9 GAME_OVERs, indicating failure to complete the goal. The object count for color 9 decreased from 7 to 6 to 5, suggesting collection is the goal."
+   },
+   {
+    "description": "Touch all objects of color 5 (the color of the large background object) to trigger a win condition.",
+    "confidence": 0.7,
+    "evidence": "Object 0 is color 5 and is large and central. Its size and position suggest it might be a target. The agent's actions often move objects around it, and the game ends when the agent fails to interact with it."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=9)",
+   "rationale": "The most consistent hypothesis is that the goal is to collect all objects of color 9. The count of these objects has decreased over time (7 → 6 → 5), and the agent has failed 9 times, suggesting this is the target. Touching all color 9 objects is the most direct way to progress."
+  },
+  "uncertainties": [
+   "It is unclear if the agent controls any object (avatar).",
+   "The exact win condition is not confirmed; it might involve other colors or a different interaction."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 9 (the most frequent color, appearing in multiple objects) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Color 9 appears in 7 objects across frames A, B, and Z. The board state changes suggest objects are being moved or collected. The agent has performed 9 GAME_OVERs, indicating failure to complete the goal. The object count for color 9 decreased from 7 to 6 to 5, suggesting collection is the goal.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 5 (the color of the large background object) to trigger a win condition.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Object 0 is color 5 and is large and central. Its size and position suggest it might be a target. The agent's actions often move objects around it, and the game ends when the agent fails to interact with it.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=9)\",\n    \"rationale\": \"The most consistent hypothesis is that the goal is to collect all objects of color 9. The count of these objects has decreased over time (7 → 6 → 5), and the agent has failed 9 times, suggesting this is the target. Touching all color 9 objects is the most direct way to progress.\"\n  },\n  \"uncertainties\": [\n    \"It is unclear if the agent controls any object (avatar).\",\n    \"The exact win condition is not confirmed; it might involve other colors or a different interaction.\"\n  ]\n}"
+}

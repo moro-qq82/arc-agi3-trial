@@ -1,0 +1,37 @@
+{
+ "game": "cn04",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.9,
+ "usage": {
+  "prompt_tokens": 2686,
+  "total_tokens": 3019,
+  "completion_tokens": 333,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all red (color 8) objects by touching them in order.",
+    "confidence": 0.95,
+    "evidence": "Red objects (id 3,4,5,6) are consistently present and change position with action 5, which has high success rate and moves them in predictable directions. The game has 6 levels, and red objects are likely collectibles."
+   },
+   {
+    "description": "Touch all objects of color 0 (white) in a specific order.",
+    "confidence": 0.7,
+    "evidence": "Color 0 objects appear to be the main structure, and action 5 moves them significantly. The game may require interacting with all white objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "OrderedTouch(colors=[8,0])",
+   "rationale": "Action 5 is highly effective at moving red objects (color 8) and white objects (color 0). Since red objects are likely collectibles and white objects are the main structure, touching them in order is a high-confidence subgoal. This aligns with the observed object movements and the game's likely collect-and-interact nature."
+  },
+  "uncertainties": [
+   "The exact role of the avatar (if any) is unclear.",
+   "The game might have a different goal, such as matching colors or solving a puzzle, which is not yet evident."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all red (color 8) objects by touching them in order.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Red objects (id 3,4,5,6) are consistently present and change position with action 5, which has high success rate and moves them in predictable directions. The game has 6 levels, and red objects are likely collectibles.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 0 (white) in a specific order.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Color 0 objects appear to be the main structure, and action 5 moves them significantly. The game may require interacting with all white objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"OrderedTouch(colors=[8,0])\",\n    \"rationale\": \"Action 5 is highly effective at moving red objects (color 8) and white objects (color 0). Since red objects are likely collectibles and white objects are the main structure, touching them in order is a high-confidence subgoal. This aligns with the observed object movements and the game's likely collect-and-interact nature.\"\n  },\n  \"uncertainties\": [\n    \"The exact role of the avatar (if any) is unclear.\",\n    \"The game might have a different goal, such as matching colors or solving a puzzle, which is not yet evident.\"\n  ]\n}"
+}

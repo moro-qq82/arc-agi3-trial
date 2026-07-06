@@ -1,0 +1,37 @@
+{
+ "game": "ft09",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.3,
+ "usage": {
+  "prompt_tokens": 3701,
+  "total_tokens": 4039,
+  "completion_tokens": 338,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "click-puzzle",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Click all objects that are red (color 12) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "The board contains multiple red objects (color 12) that are likely targets. The game has not been cleared despite many actions, suggesting a specific interaction is needed. The red objects are consistently present across frames, indicating they are the target."
+   },
+   {
+    "description": "Click the gray objects (color 9) to clear the level.",
+    "confidence": 0.85,
+    "evidence": "Gray objects (color 9) are present and appear to be the only objects that are not red or blue. The agent has not interacted with them, and they might be the key to progression."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ClickObject(color=12)",
+   "rationale": "The red objects (color 12) are the most likely targets for interaction, as they are the only objects that are not blue or gray and are consistently present. Clicking them is the most direct action to test the hypothesis that they are the goal."
+  },
+  "uncertainties": [
+   "The exact winning condition is not confirmed; it could be clicking all red objects, all gray objects, or a combination.",
+   "The agent's actions may have no effect on the board, making it difficult to determine the correct interaction."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"click-puzzle\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Click all objects that are red (color 12) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"The board contains multiple red objects (color 12) that are likely targets. The game has not been cleared despite many actions, suggesting a specific interaction is needed. The red objects are consistently present across frames, indicating they are the target.\"\n    },\n    {\n      \"description\": \"Click the gray objects (color 9) to clear the level.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Gray objects (color 9) are present and appear to be the only objects that are not red or blue. The agent has not interacted with them, and they might be the key to progression.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ClickObject(color=12)\",\n    \"rationale\": \"The red objects (color 12) are the most likely targets for interaction, as they are the only objects that are not blue or gray and are consistently present. Clicking them is the most direct action to test the hypothesis that they are the goal.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not confirmed; it could be clicking all red objects, all gray objects, or a combination.\",\n    \"The agent's actions may have no effect on the board, making it difficult to determine the correct interaction.\"\n  ]\n}"
+}

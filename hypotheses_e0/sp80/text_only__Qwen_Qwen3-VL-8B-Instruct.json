@@ -1,0 +1,37 @@
+{
+ "game": "sp80",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.0,
+ "usage": {
+  "prompt_tokens": 2649,
+  "total_tokens": 3031,
+  "completion_tokens": 382,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 14 (the 'ground' or 'floor' color) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "In Frame A, color 14 is only at the top edge (size 64). In Frame B and clear1_pre, it shrinks to 45 and 41 respectively, then disappears after level clear. In Frame Z, color 14 reappears at bottom edge (size 13), suggesting it's being 'collected' or removed as a subgoal."
+   },
+   {
+    "description": "Touch all objects of color 0 (the 'empty' or 'target' color) to complete the level.",
+    "confidence": 0.85,
+    "evidence": "Color 0 appears only in Frame B and clear1_pre, growing from 16 to 23 cells, then disappearing after level clear. Its appearance correlates with level progression and disappearance with level completion."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=14)",
+   "rationale": "Color 14 is the only color that shrinks and disappears after level clear, and its size reduction correlates with level progression. Since the agent is stuck in Frame Z, the next logical step is to interact with color 14 to trigger level completion."
+  },
+  "uncertainties": [
+   "Whether the avatar is controlled by the player or if actions are performed by the environment.",
+   "Whether color 14 is the only goal or if other colors (like 0) also contribute to the goal."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 14 (the 'ground' or 'floor' color) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, color 14 is only at the top edge (size 64). In Frame B and clear1_pre, it shrinks to 45 and 41 respectively, then disappears after level clear. In Frame Z, color 14 reappears at bottom edge (size 13), suggesting it's being 'collected' or removed as a subgoal.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 0 (the 'empty' or 'target' color) to complete the level.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Color 0 appears only in Frame B and clear1_pre, growing from 16 to 23 cells, then disappearing after level clear. Its appearance correlates with level progression and disappearance with level completion.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=14)\",\n    \"rationale\": \"Color 14 is the only color that shrinks and disappears after level clear, and its size reduction correlates with level progression. Since the agent is stuck in Frame Z, the next logical step is to interact with color 14 to trigger level completion.\"\n  },\n  \"uncertainties\": [\n    \"Whether the avatar is controlled by the player or if actions are performed by the environment.\",\n    \"Whether color 14 is the only goal or if other colors (like 0) also contribute to the goal.\"\n  ]\n}"
+}

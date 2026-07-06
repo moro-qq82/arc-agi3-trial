@@ -1,0 +1,37 @@
+{
+ "game": "ft09",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.1,
+ "usage": {
+  "prompt_tokens": 3686,
+  "total_tokens": 4014,
+  "completion_tokens": 328,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "click-puzzle",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Click the gray-bordered 3x3 object to trigger a win condition.",
+    "confidence": 0.95,
+    "evidence": "The gray-bordered 3x3 object is the only object that differs visually from the others (it has a border and a different color scheme). The board state has not changed despite many actions, suggesting the goal is to interact with this specific object."
+   },
+   {
+    "description": "Click the red and blue 3x3 objects to clear them or trigger a chain reaction.",
+    "confidence": 0.7,
+    "evidence": "The red and blue 3x3 objects have a distinct pattern with a white center square, which might be a target for interaction. However, no change is observed after actions, so this is less likely."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ClickObject(id=19)",
+   "rationale": "The object with id=19 is the bottom-right 3x3 object with a gray border, which is visually distinct and likely the target. Clicking it is the most plausible next action to progress, as other actions have not changed the board state."
+  },
+  "uncertainties": [
+   "The exact win condition is not confirmed; it might require multiple clicks or a specific sequence.",
+   "The avatar's position or control is not clear from the observations."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"click-puzzle\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Click the gray-bordered 3x3 object to trigger a win condition.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"The gray-bordered 3x3 object is the only object that differs visually from the others (it has a border and a different color scheme). The board state has not changed despite many actions, suggesting the goal is to interact with this specific object.\"\n    },\n    {\n      \"description\": \"Click the red and blue 3x3 objects to clear them or trigger a chain reaction.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The red and blue 3x3 objects have a distinct pattern with a white center square, which might be a target for interaction. However, no change is observed after actions, so this is less likely.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ClickObject(id=19)\",\n    \"rationale\": \"The object with id=19 is the bottom-right 3x3 object with a gray border, which is visually distinct and likely the target. Clicking it is the most plausible next action to progress, as other actions have not changed the board state.\"\n  },\n  \"uncertainties\": [\n    \"The exact win condition is not confirmed; it might require multiple clicks or a specific sequence.\",\n    \"The avatar's position or control is not clear from the observations.\"\n  ]\n}"
+}

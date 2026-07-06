@@ -1,0 +1,31 @@
+{
+ "game": "bp35",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 6.9,
+ "usage": {
+  "prompt_tokens": 3825,
+  "total_tokens": 4097,
+  "completion_tokens": 272,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "10",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 10 (the avatar's color) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "The avatar (color 10) appears in Frame A and Frame B, and its position changes. In Frame Z, the avatar is still present. The game has not been cleared yet, and the avatar's color is the only one that appears to be 'collectible' or 'targeted' in the context of the level progression."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(color=10)",
+   "rationale": "The avatar (color 10) is the only object that appears to be the player's controlled entity. Since the goal is likely to collect all objects of this color, the next logical step is to move the avatar to a position where it can interact with or collect the remaining objects of its own color."
+  },
+  "uncertainties": [
+   "The exact winning condition is not explicitly shown, but the hypothesis is based on the avatar's color being the only one that changes state or is targeted."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"10\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 10 (the avatar's color) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"The avatar (color 10) appears in Frame A and Frame B, and its position changes. In Frame Z, the avatar is still present. The game has not been cleared yet, and the avatar's color is the only one that appears to be 'collectible' or 'targeted' in the context of the level progression.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(color=10)\",\n    \"rationale\": \"The avatar (color 10) is the only object that appears to be the player's controlled entity. Since the goal is likely to collect all objects of this color, the next logical step is to move the avatar to a position where it can interact with or collect the remaining objects of its own color.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not explicitly shown, but the hypothesis is based on the avatar's color being the only one that changes state or is targeted.\"\n  ]\n}"
+}

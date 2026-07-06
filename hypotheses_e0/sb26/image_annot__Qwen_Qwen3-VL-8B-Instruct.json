@@ -1,0 +1,31 @@
+{
+ "game": "sb26",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.5,
+ "usage": {
+  "prompt_tokens": 3850,
+  "total_tokens": 4144,
+  "completion_tokens": 294,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 2 and 3 from the bottom row and place them in the top row slots.",
+    "confidence": 0.95,
+    "evidence": "In Frame A, objects 2 and 3 are on the bottom row. In Frame B, object 2 is partially collected (size reduced to 27), and object 3 is partially collected (size reduced to 31). In Frame Z, object 2 is fully collected (size 37) and object 3 is fully collected (size 37). The top row slots (8-11) are empty in Frame A and filled in Frame B, suggesting a collection goal."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(id=2)",
+   "rationale": "Object 2 is the only remaining object of color 2 that needs to be collected. The agent has already collected object 3, and the top row slots are now filled, indicating the collection goal is nearly complete. Reaching object 2 is the next logical step to complete the level."
+  },
+  "uncertainties": [
+   "The exact mechanism of how objects are collected or placed is not fully clear from the observations."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 2 and 3 from the bottom row and place them in the top row slots.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, objects 2 and 3 are on the bottom row. In Frame B, object 2 is partially collected (size reduced to 27), and object 3 is partially collected (size reduced to 31). In Frame Z, object 2 is fully collected (size 37) and object 3 is fully collected (size 37). The top row slots (8-11) are empty in Frame A and filled in Frame B, suggesting a collection goal.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(id=2)\",\n    \"rationale\": \"Object 2 is the only remaining object of color 2 that needs to be collected. The agent has already collected object 3, and the top row slots are now filled, indicating the collection goal is nearly complete. Reaching object 2 is the next logical step to complete the level.\"\n  },\n  \"uncertainties\": [\n    \"The exact mechanism of how objects are collected or placed is not fully clear from the observations.\"\n  ]\n}"
+}

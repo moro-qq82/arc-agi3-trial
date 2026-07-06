@@ -1,0 +1,32 @@
+{
+ "game": "lf52",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.2,
+ "usage": {
+  "prompt_tokens": 3896,
+  "total_tokens": 4178,
+  "completion_tokens": 282,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all green objects (color 9) by touching them.",
+    "confidence": 0.95,
+    "evidence": "Green objects are the only non-gray, non-background objects visible. Action 6 has high change rate and affects many cells, suggesting it might be used to collect or interact with objects. The game has been 'GAME_OVER' 18 times, implying failure to complete a task, likely collecting all green objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=9)",
+   "rationale": "The green objects are the only distinct targets on the board. Since the game has been 'GAME_OVER' 18 times, it's likely the goal is to collect all green objects. Action 6 has the highest change rate and affects many cells, suggesting it's the primary interaction method for collecting objects."
+  },
+  "uncertainties": [
+   "The avatar's identity is unknown; it may be implied by the object with the most frequent changes or by the player's movement pattern.",
+   "The exact mechanism of 'TouchAll' or 'OrderedTouch' is not confirmed; it may require proximity or direct interaction."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all green objects (color 9) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Green objects are the only non-gray, non-background objects visible. Action 6 has high change rate and affects many cells, suggesting it might be used to collect or interact with objects. The game has been 'GAME_OVER' 18 times, implying failure to complete a task, likely collecting all green objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=9)\",\n    \"rationale\": \"The green objects are the only distinct targets on the board. Since the game has been 'GAME_OVER' 18 times, it's likely the goal is to collect all green objects. Action 6 has the highest change rate and affects many cells, suggesting it's the primary interaction method for collecting objects.\"\n  },\n  \"uncertainties\": [\n    \"The avatar's identity is unknown; it may be implied by the object with the most frequent changes or by the player's movement pattern.\",\n    \"The exact mechanism of 'TouchAll' or 'OrderedTouch' is not confirmed; it may require proximity or direct interaction.\"\n  ]\n}"
+}

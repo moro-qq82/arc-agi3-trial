@@ -1,0 +1,37 @@
+{
+ "game": "tu93",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.0,
+ "usage": {
+  "prompt_tokens": 6078,
+  "total_tokens": 6407,
+  "completion_tokens": 329,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 2, as they are consistently present and appear to be the target collectible.",
+    "confidence": 0.95,
+    "evidence": "In every cleared level (clear1_pre, clear2_pre), objects of color 2 are present and unchanged; in Frame Z, they remain, suggesting they are the target. The agent’s actions consistently move objects of color 2, implying they are collectible."
+   },
+   {
+    "description": "Clear the level by touching all objects of color 2 in a specific order, as the level clears after touching them.",
+    "confidence": 0.85,
+    "evidence": "Levels clear after specific object interactions; color 2 objects are the only ones consistently present before and after level clears, and their positions are manipulated by actions."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=2)",
+   "rationale": "Color 2 objects are the only ones consistently present before and after level clears, and the agent’s actions move them. Touching all color 2 objects is the most likely path to clear the level."
+  },
+  "uncertainties": [
+   "The avatar is not clearly identifiable; it may be implied by the agent’s actions.",
+   "The exact mechanism of level clearing is not fully observed; it may involve more than just touching color 2 objects."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 2, as they are consistently present and appear to be the target collectible.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In every cleared level (clear1_pre, clear2_pre), objects of color 2 are present and unchanged; in Frame Z, they remain, suggesting they are the target. The agent’s actions consistently move objects of color 2, implying they are collectible.\"\n    },\n    {\n      \"description\": \"Clear the level by touching all objects of color 2 in a specific order, as the level clears after touching them.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Levels clear after specific object interactions; color 2 objects are the only ones consistently present before and after level clears, and their positions are manipulated by actions.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=2)\",\n    \"rationale\": \"Color 2 objects are the only ones consistently present before and after level clears, and the agent’s actions move them. Touching all color 2 objects is the most likely path to clear the level.\"\n  },\n  \"uncertainties\": [\n    \"The avatar is not clearly identifiable; it may be implied by the agent’s actions.\",\n    \"The exact mechanism of level clearing is not fully observed; it may involve more than just touching color 2 objects.\"\n  ]\n}"
+}

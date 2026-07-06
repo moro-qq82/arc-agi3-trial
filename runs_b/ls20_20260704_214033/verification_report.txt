@@ -1,0 +1,28 @@
+transitions checked : 1
+reconstruction fails: 0
+prediction checks   : 1
+prediction fails    : 1
+
+[PRED FAIL @step 1] action={'id': 1, 'x': None, 'y': None} frame mismatch
+(predicted->observed)
+(34,40): 3->C
+(35,40): 3->C
+(36,40): 3->C
+(37,40): 3->C
+(38,40): 3->C
+(34,41): 3->C
+(35,41): 3->C
+(36,41): 3->C
+(37,41): 3->C
+(38,41): 3->C
+(34,42): 3->9
+(35,42): 3->9
+(36,42): 3->9
+(37,42): 3->9
+(38,42): 3->9
+(34,43): 3->9
+(35,43): 3->9
+(36,43): 3->9
+(37,43): 3->9
+(38,43): 3->9
+... (more diffs)

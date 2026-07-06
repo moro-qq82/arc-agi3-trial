@@ -1,0 +1,11 @@
+transitions checked : 2
+reconstruction fails: 0
+prediction checks   : 2
+prediction fails    : 2
+
+[PRED FAIL @step 1] action={'id': 1, 'x': None, 'y': None} EXCEPTION TypeError: list indices must be integers or slices, not str
+(predicted->observed)
+
+
+[PRED FAIL @step 2] action={'id': 2, 'x': None, 'y': None} EXCEPTION TypeError: list indices must be integers or slices, not str
+(predicted->observed)

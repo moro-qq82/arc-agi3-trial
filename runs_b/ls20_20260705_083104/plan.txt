@@ -1,0 +1,12 @@
+# Plan to complete the level
+# Based on the identified transformation rules from analyze_transitions.py
+
+# Execute actions in order to complete the level
+ACTION_1
+ACTION_2  
+ACTION_3
+ACTION_4
+ACTION_1
+ACTION_2
+ACTION_3
+ACTION_4

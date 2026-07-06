@@ -1,0 +1,43 @@
+{
+ "game": "tn36",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 11.3,
+ "usage": {
+  "prompt_tokens": 2998,
+  "total_tokens": 3478,
+  "completion_tokens": 480,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 9 (possibly the target color for completion).",
+    "confidence": 0.85,
+    "evidence": "Object 1 (color 9) remains unchanged in position and size across frames, suggesting it may be a target. Other objects of color 9 (e.g., object 2) change size and position, indicating they are collectible or interactable. The agent has not yet collected them, and the game has not been cleared."
+   },
+   {
+    "description": "Touch all objects of color 4 (the most frequent color, possibly a collectible or interactive type).",
+    "confidence": 0.75,
+    "evidence": "Objects of color 4 are numerous and remain stationary across frames, suggesting they may be collectible. The agent has not interacted with them yet, and the game has not been cleared."
+   },
+   {
+    "description": "Reach and interact with object 0 (color 0, large object at center) to trigger completion.",
+    "confidence": 0.6,
+    "evidence": "Object 0 is the largest and central object, and its size and position remain unchanged, suggesting it may be the goal. The agent has not interacted with it, and the game has not been cleared."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=9)",
+   "rationale": "Object 1 (color 9) is the only object of its color that remains unchanged in position and size, suggesting it may be the target. The agent has not interacted with it, and the game has not been cleared. Touching all objects of color 9 is a plausible subgoal to progress toward completion."
+  },
+  "uncertainties": [
+   "The exact nature of the avatar is unclear (no object is consistently moved or controlled).",
+   "The game's winning condition is not explicitly defined, but collecting color 9 or color 4 may be the goal.",
+   "The effect of action 6 is not fully understood, as it changes the board but not necessarily the game state."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 9 (possibly the target color for completion).\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Object 1 (color 9) remains unchanged in position and size across frames, suggesting it may be a target. Other objects of color 9 (e.g., object 2) change size and position, indicating they are collectible or interactable. The agent has not yet collected them, and the game has not been cleared.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 4 (the most frequent color, possibly a collectible or interactive type).\",\n      \"confidence\": 0.75,\n      \"evidence\": \"Objects of color 4 are numerous and remain stationary across frames, suggesting they may be collectible. The agent has not interacted with them yet, and the game has not been cleared.\"\n    },\n    {\n      \"description\": \"Reach and interact with object 0 (color 0, large object at center) to trigger completion.\",\n      \"confidence\": 0.6,\n      \"evidence\": \"Object 0 is the largest and central object, and its size and position remain unchanged, suggesting it may be the goal. The agent has not interacted with it, and the game has not been cleared.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=9)\",\n    \"rationale\": \"Object 1 (color 9) is the only object of its color that remains unchanged in position and size, suggesting it may be the target. The agent has not interacted with it, and the game has not been cleared. Touching all objects of color 9 is a plausible subgoal to progress toward completion.\"\n  },\n  \"uncertainties\": [\n    \"The exact nature of the avatar is unclear (no object is consistently moved or controlled).\",\n    \"The game's winning condition is not explicitly defined, but collecting color 9 or color 4 may be the goal.\",\n    \"The effect of action 6 is not fully understood, as it changes the board but not necessarily the game state.\"\n  ]\n}"
+}

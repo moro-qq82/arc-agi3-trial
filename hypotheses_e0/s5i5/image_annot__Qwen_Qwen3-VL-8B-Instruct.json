@@ -1,0 +1,37 @@
+{
+ "game": "s5i5",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.6,
+ "usage": {
+  "prompt_tokens": 3793,
+  "total_tokens": 4230,
+  "completion_tokens": 437,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 14 (purple) by touching them.",
+    "confidence": 0.95,
+    "evidence": "In Frame A, there are 4 objects of color 14 (ids 8, 9, 10, 13). In Frame B, object 8 is gone and object 13 is gone. In Frame Z, only 2 objects of color 14 remain (ids 10, 11). The agent has likely collected the other 2. The game is likely won when all color 14 objects are collected."
+   },
+   {
+    "description": "Collect all objects of color 3 (green) by touching them.",
+    "confidence": 0.85,
+    "evidence": "In Frame A, there are 6 objects of color 3 (ids 13, 14, 15, 16, 17, 18). In Frame B, object 13 is gone. In Frame Z, only 4 objects of color 3 remain (ids 15, 16, 17, 18). The agent has likely collected 2 of them. This is a plausible goal, but less certain than the color 14 hypothesis."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=14)",
+   "rationale": "The most likely goal is to collect all objects of color 14. In Frame Z, only 2 such objects remain (ids 10, 11). Touching them will likely complete the level."
+  },
+  "uncertainties": [
+   "The avatar is not visible, so it's unclear if the agent can move or if it's a click-based game.",
+   "The game might have other winning conditions, such as matching colors or clearing a specific pattern."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 14 (purple) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, there are 4 objects of color 14 (ids 8, 9, 10, 13). In Frame B, object 8 is gone and object 13 is gone. In Frame Z, only 2 objects of color 14 remain (ids 10, 11). The agent has likely collected the other 2. The game is likely won when all color 14 objects are collected.\"\n    },\n    {\n      \"description\": \"Collect all objects of color 3 (green) by touching them.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"In Frame A, there are 6 objects of color 3 (ids 13, 14, 15, 16, 17, 18). In Frame B, object 13 is gone. In Frame Z, only 4 objects of color 3 remain (ids 15, 16, 17, 18). The agent has likely collected 2 of them. This is a plausible goal, but less certain than the color 14 hypothesis.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=14)\",\n    \"rationale\": \"The most likely goal is to collect all objects of color 14. In Frame Z, only 2 such objects remain (ids 10, 11). Touching them will likely complete the level.\"\n  },\n  \"uncertainties\": [\n    \"The avatar is not visible, so it's unclear if the agent can move or if it's a click-based game.\",\n    \"The game might have other winning conditions, such as matching colors or clearing a specific pattern.\"\n  ]\n}"
+}

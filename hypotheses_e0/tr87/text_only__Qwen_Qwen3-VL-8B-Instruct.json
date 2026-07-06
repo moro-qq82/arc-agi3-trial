@@ -1,0 +1,37 @@
+{
+ "game": "tr87",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.6,
+ "usage": {
+  "prompt_tokens": 3085,
+  "total_tokens": 3443,
+  "completion_tokens": 358,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 10 and 7, as they are the most numerous and appear to be the target items.",
+    "confidence": 0.85,
+    "evidence": "Objects of color 10 and 7 are the most frequent and their counts decrease over time (e.g., color 10 from 180 to 141, color 7 from 141 to 136), suggesting they are collectible targets. The agent's actions consistently change these objects, indicating interaction."
+   },
+   {
+    "description": "Reach and interact with the large object (id 0, color 3) to trigger a level completion condition.",
+    "confidence": 0.6,
+    "evidence": "Object 0 is the largest and remains unchanged, suggesting it may be a fixed goal or trigger. Its size and centrality imply it might be the final objective."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=10)",
+   "rationale": "Object color 10 is the most abundant and appears to be the primary collectible target. Touching all of them is likely the most efficient path to progress, given the agent's actions consistently affect these objects and the game has not yet been cleared."
+  },
+  "uncertainties": [
+   "The avatar's identity is unknown; no object appears to be controlled by the player.",
+   "The exact winning condition is not confirmed; it may involve collecting all objects or triggering a specific object."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 10 and 7, as they are the most numerous and appear to be the target items.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Objects of color 10 and 7 are the most frequent and their counts decrease over time (e.g., color 10 from 180 to 141, color 7 from 141 to 136), suggesting they are collectible targets. The agent's actions consistently change these objects, indicating interaction.\"\n    },\n    {\n      \"description\": \"Reach and interact with the large object (id 0, color 3) to trigger a level completion condition.\",\n      \"confidence\": 0.6,\n      \"evidence\": \"Object 0 is the largest and remains unchanged, suggesting it may be a fixed goal or trigger. Its size and centrality imply it might be the final objective.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=10)\",\n    \"rationale\": \"Object color 10 is the most abundant and appears to be the primary collectible target. Touching all of them is likely the most efficient path to progress, given the agent's actions consistently affect these objects and the game has not yet been cleared.\"\n  },\n  \"uncertainties\": [\n    \"The avatar's identity is unknown; no object appears to be controlled by the player.\",\n    \"The exact winning condition is not confirmed; it may involve collecting all objects or triggering a specific object.\"\n  ]\n}"
+}

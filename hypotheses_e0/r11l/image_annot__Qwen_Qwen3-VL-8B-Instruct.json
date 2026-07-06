@@ -1,0 +1,32 @@
+{
+ "game": "r11l",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.2,
+ "usage": {
+  "prompt_tokens": 5792,
+  "total_tokens": 6042,
+  "completion_tokens": 250,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 15 (purple) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "In frame clear1_pre, all purple objects (color 15) are present and clustered. In frame clear1_post, the board is cleared, suggesting that collecting all purple objects was the goal. The agent's actions in Frame B show movement toward these objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=15)",
+   "rationale": "The goal is likely to collect all purple objects (color 15). The agent has moved toward them in Frame B, and the level was cleared after all such objects were presumably collected. Touching all color 15 objects is the most direct way to achieve this."
+  },
+  "uncertainties": [
+   "The avatar's identity is not clear from the observations.",
+   "The game might involve other objectives not yet observed, such as avoiding certain colors or interacting with specific objects."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 15 (purple) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In frame clear1_pre, all purple objects (color 15) are present and clustered. In frame clear1_post, the board is cleared, suggesting that collecting all purple objects was the goal. The agent's actions in Frame B show movement toward these objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=15)\",\n    \"rationale\": \"The goal is likely to collect all purple objects (color 15). The agent has moved toward them in Frame B, and the level was cleared after all such objects were presumably collected. Touching all color 15 objects is the most direct way to achieve this.\"\n  },\n  \"uncertainties\": [\n    \"The avatar's identity is not clear from the observations.\",\n    \"The game might involve other objectives not yet observed, such as avoiding certain colors or interacting with specific objects.\"\n  ]\n}"
+}

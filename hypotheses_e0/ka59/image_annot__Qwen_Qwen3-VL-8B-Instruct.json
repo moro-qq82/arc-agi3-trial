@@ -1,0 +1,37 @@
+{
+ "game": "ka59",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.0,
+ "usage": {
+  "prompt_tokens": 3318,
+  "total_tokens": 3736,
+  "completion_tokens": 418,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all green objects (id 11) by touching them.",
+    "confidence": 0.95,
+    "evidence": "Green objects (id 11) are the only objects that appear to be movable or collectible. Their positions change between frames (e.g., id 11 moves from (19,31) to (10,37) in Frame B). The agent's actions (e.g., action 3) often move objects left, which aligns with collecting them. The game is likely a collection puzzle where the goal is to gather all green items."
+   },
+   {
+    "description": "Touch all objects of color 14 (purple) in a specific order.",
+    "confidence": 0.7,
+    "evidence": "Color 14 objects (id 8, 9, 10) are present and their positions change. The agent's actions (e.g., action 4) often move objects right, which might be needed to access or interact with them. However, the evidence is less direct than for green objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=11)",
+   "rationale": "The green objects (id 11) are the only objects that appear to be movable or collectible, and their positions change between frames. The agent's actions (e.g., action 3) often move objects left, which aligns with collecting them. The goal is likely to collect all green items."
+  },
+  "uncertainties": [
+   "The exact control mechanism (avatar) is not clear; the agent might be controlling the environment or a hidden entity.",
+   "The game might have additional goals beyond collecting green objects, such as interacting with color 14 objects or avoiding certain colors."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all green objects (id 11) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Green objects (id 11) are the only objects that appear to be movable or collectible. Their positions change between frames (e.g., id 11 moves from (19,31) to (10,37) in Frame B). The agent's actions (e.g., action 3) often move objects left, which aligns with collecting them. The game is likely a collection puzzle where the goal is to gather all green items.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 14 (purple) in a specific order.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Color 14 objects (id 8, 9, 10) are present and their positions change. The agent's actions (e.g., action 4) often move objects right, which might be needed to access or interact with them. However, the evidence is less direct than for green objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=11)\",\n    \"rationale\": \"The green objects (id 11) are the only objects that appear to be movable or collectible, and their positions change between frames. The agent's actions (e.g., action 3) often move objects left, which aligns with collecting them. The goal is likely to collect all green items.\"\n  },\n  \"uncertainties\": [\n    \"The exact control mechanism (avatar) is not clear; the agent might be controlling the environment or a hidden entity.\",\n    \"The game might have additional goals beyond collecting green objects, such as interacting with color 14 objects or avoiding certain colors.\"\n  ]\n}"
+}

@@ -1,0 +1,38 @@
+{
+ "game": "su15",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 11.6,
+ "usage": {
+  "prompt_tokens": 2961,
+  "total_tokens": 3454,
+  "completion_tokens": 493,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 3 (the vertical line of 1s) and possibly color 0 (the horizontal bar at bottom) to clear the level.",
+    "confidence": 0.85,
+    "evidence": "Object 0 (color 4) is fixed at top-left; object 1 (color 9) is fixed; objects 2 (color 0) and 5 (color 15) are moving and shrinking, suggesting interaction. The vertical line of color 3 objects (ids 7-19) is likely the target to collect. Object 2 (color 0) shrinks from 64 to 10, suggesting it’s being collected or consumed. Action 6 (tried 1171 times, changed 859 boards) has avg 1.8 changed cells, suggesting it’s a collect/interaction action."
+   },
+   {
+    "description": "The game requires touching all color 3 objects in sequence (vertical line) to trigger a chain reaction or completion.",
+    "confidence": 0.7,
+    "evidence": "The vertical line of color 3 objects (ids 7-19) is present in all frames. Their positions are fixed relative to each other, suggesting they must be touched in order. Action 6 changes the board, and object 2 (color 0) shrinks, implying interaction with color 3 objects may be required."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "OrderedTouch(colors=[3])",
+   "rationale": "The vertical line of color 3 objects (ids 7-19) is the most consistent and interactive element across frames. Since object 2 (color 0) shrinks and action 6 changes the board, touching color 3 objects in order is likely the required subgoal to progress. This is the most falsifiable hypothesis given the evidence."
+  },
+  "uncertainties": [
+   "Whether the avatar is controlled (no clear player object)",
+   "Whether color 0 or color 9 objects are also required for completion",
+   "Whether action 6 is a collect action or a move action"
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 3 (the vertical line of 1s) and possibly color 0 (the horizontal bar at bottom) to clear the level.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Object 0 (color 4) is fixed at top-left; object 1 (color 9) is fixed; objects 2 (color 0) and 5 (color 15) are moving and shrinking, suggesting interaction. The vertical line of color 3 objects (ids 7-19) is likely the target to collect. Object 2 (color 0) shrinks from 64 to 10, suggesting it’s being collected or consumed. Action 6 (tried 1171 times, changed 859 boards) has avg 1.8 changed cells, suggesting it’s a collect/interaction action.\"\n    },\n    {\n      \"description\": \"The game requires touching all color 3 objects in sequence (vertical line) to trigger a chain reaction or completion.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The vertical line of color 3 objects (ids 7-19) is present in all frames. Their positions are fixed relative to each other, suggesting they must be touched in order. Action 6 changes the board, and object 2 (color 0) shrinks, implying interaction with color 3 objects may be required.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"OrderedTouch(colors=[3])\",\n    \"rationale\": \"The vertical line of color 3 objects (ids 7-19) is the most consistent and interactive element across frames. Since object 2 (color 0) shrinks and action 6 changes the board, touching color 3 objects in order is likely the required subgoal to progress. This is the most falsifiable hypothesis given the evidence.\"\n  },\n  \"uncertainties\": [\n    \"Whether the avatar is controlled (no clear player object)\",\n    \"Whether color 0 or color 9 objects are also required for completion\",\n    \"Whether action 6 is a collect action or a move action\"\n  ]\n}"
+}
