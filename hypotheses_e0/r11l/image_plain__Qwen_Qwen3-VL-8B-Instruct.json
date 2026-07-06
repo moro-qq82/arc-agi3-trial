@@ -1,0 +1,31 @@
+{
+ "game": "r11l",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 6.7,
+ "usage": {
+  "prompt_tokens": 5777,
+  "total_tokens": 6006,
+  "completion_tokens": 229,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "15",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 15 (purple) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "In Frame clear1_pre, the board has multiple color 15 objects, and the level is cleared immediately after an action. In Frame Z, the avatar (color 15) is still present, suggesting it must collect remaining color 15 objects to win."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(color=15)",
+   "rationale": "The avatar is color 15, and the goal is likely to collect all color 15 objects. The avatar is currently near a cluster of color 15 objects in Frame Z, so moving to reach one is the most direct next step."
+  },
+  "uncertainties": [
+   "The exact winning condition might involve other colors or a specific sequence of actions."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"15\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 15 (purple) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame clear1_pre, the board has multiple color 15 objects, and the level is cleared immediately after an action. In Frame Z, the avatar (color 15) is still present, suggesting it must collect remaining color 15 objects to win.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(color=15)\",\n    \"rationale\": \"The avatar is color 15, and the goal is likely to collect all color 15 objects. The avatar is currently near a cluster of color 15 objects in Frame Z, so moving to reach one is the most direct next step.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition might involve other colors or a specific sequence of actions.\"\n  ]\n}"
+}

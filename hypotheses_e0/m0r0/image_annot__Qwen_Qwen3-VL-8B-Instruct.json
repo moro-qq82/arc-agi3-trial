@@ -1,0 +1,37 @@
+{
+ "game": "m0r0",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.2,
+ "usage": {
+  "prompt_tokens": 4345,
+  "total_tokens": 4707,
+  "completion_tokens": 362,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 10 (the small blue squares) by touching them.",
+    "confidence": 0.95,
+    "evidence": "In Frame A, two objects of color 10 are present. In Frame B, they are still there. In Frame clear1_pre, they have moved to a higher position, suggesting they were collected or interacted with. The level cleared after this, implying the goal was achieved by interacting with these objects."
+   },
+   {
+    "description": "The goal is to touch all objects of color 10 in a specific order, as suggested by the ordered touch pattern in Frame clear1_pre.",
+    "confidence": 0.85,
+    "evidence": "The objects of color 10 are present in Frame A and Frame B. In Frame clear1_pre, they are positioned higher, suggesting a sequence of interactions. The level cleared after this, implying the goal was achieved by interacting with these objects in a specific order."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=10)",
+   "rationale": "The objects of color 10 are the only ones that have moved position between frames, and their movement suggests they are the target for interaction. The level was cleared after interacting with them, indicating they are the goal."
+  },
+  "uncertainties": [
+   "The exact nature of the avatar is unclear, as no object is consistently highlighted or controlled.",
+   "The game might involve more complex interactions beyond simple collection, such as timing or sequence."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 10 (the small blue squares) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, two objects of color 10 are present. In Frame B, they are still there. In Frame clear1_pre, they have moved to a higher position, suggesting they were collected or interacted with. The level cleared after this, implying the goal was achieved by interacting with these objects.\"\n    },\n    {\n      \"description\": \"The goal is to touch all objects of color 10 in a specific order, as suggested by the ordered touch pattern in Frame clear1_pre.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"The objects of color 10 are present in Frame A and Frame B. In Frame clear1_pre, they are positioned higher, suggesting a sequence of interactions. The level cleared after this, implying the goal was achieved by interacting with these objects in a specific order.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=10)\",\n    \"rationale\": \"The objects of color 10 are the only ones that have moved position between frames, and their movement suggests they are the target for interaction. The level was cleared after interacting with them, indicating they are the goal.\"\n  },\n  \"uncertainties\": [\n    \"The exact nature of the avatar is unclear, as no object is consistently highlighted or controlled.\",\n    \"The game might involve more complex interactions beyond simple collection, such as timing or sequence.\"\n  ]\n}"
+}

@@ -1,0 +1,37 @@
+{
+ "game": "vc33",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.0,
+ "usage": {
+  "prompt_tokens": 6370,
+  "total_tokens": 6686,
+  "completion_tokens": 316,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 4 (yellow) and color 14 (purple) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "In frame clear1_pre, objects of color 4 and 14 are present and disappear after the level is cleared. In frame clear2_pre, similar objects are present and disappear after clearing. The pattern suggests these are collectible items."
+   },
+   {
+    "description": "The goal is to touch all objects of color 0 (black) in a specific order.",
+    "confidence": 0.7,
+    "evidence": "Color 0 objects appear in multiple frames and are often the largest objects. Their presence and disappearance correlate with level clears, suggesting they are key to progression."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=4)",
+   "rationale": "In frame Z, color 4 objects are still present and likely need to be collected to clear the level. Touching all color 4 objects is a high-confidence subgoal based on the pattern observed in previous level clears."
+  },
+  "uncertainties": [
+   "The exact role of color 0 objects is unclear; they may be obstacles or collectibles.",
+   "The game might require a specific sequence of actions beyond just collecting colors."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 4 (yellow) and color 14 (purple) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In frame clear1_pre, objects of color 4 and 14 are present and disappear after the level is cleared. In frame clear2_pre, similar objects are present and disappear after clearing. The pattern suggests these are collectible items.\"\n    },\n    {\n      \"description\": \"The goal is to touch all objects of color 0 (black) in a specific order.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Color 0 objects appear in multiple frames and are often the largest objects. Their presence and disappearance correlate with level clears, suggesting they are key to progression.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=4)\",\n    \"rationale\": \"In frame Z, color 4 objects are still present and likely need to be collected to clear the level. Touching all color 4 objects is a high-confidence subgoal based on the pattern observed in previous level clears.\"\n  },\n  \"uncertainties\": [\n    \"The exact role of color 0 objects is unclear; they may be obstacles or collectibles.\",\n    \"The game might require a specific sequence of actions beyond just collecting colors.\"\n  ]\n}"
+}

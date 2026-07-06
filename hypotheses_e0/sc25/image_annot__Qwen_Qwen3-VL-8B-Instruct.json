@@ -1,0 +1,37 @@
+{
+ "game": "sc25",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.6,
+ "usage": {
+  "prompt_tokens": 4005,
+  "total_tokens": 4349,
+  "completion_tokens": 344,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (white) by touching them.",
+    "confidence": 0.9,
+    "evidence": "Color 0 objects are scattered and appear to be the only ones that change color or disappear when touched (e.g., object 1 in Frame A becomes color 0 in Frame B, and object 16 in Frame Z becomes color 0). The agent has performed 22 GAME_OVERs, suggesting failure to complete a task involving these objects."
+   },
+   {
+    "description": "Touch all objects of color 2 (light blue) in a specific order.",
+    "confidence": 0.7,
+    "evidence": "Color 2 objects are numerous and appear to be the most frequently moved by actions (e.g., action 3 moves them left). Their positions change significantly, suggesting they are targets for interaction."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "Color 0 objects are the most likely targets for the goal, as they are the only ones that change color or disappear upon interaction, and the agent has failed 22 times, suggesting they are critical to progression."
+  },
+  "uncertainties": [
+   "The exact winning condition is not confirmed; it may involve collecting all colors or achieving a specific pattern.",
+   "The avatar's identity is unknown; it may be implied by the most frequently moved object or the one that changes state."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (white) by touching them.\",\n      \"confidence\": 0.9,\n      \"evidence\": \"Color 0 objects are scattered and appear to be the only ones that change color or disappear when touched (e.g., object 1 in Frame A becomes color 0 in Frame B, and object 16 in Frame Z becomes color 0). The agent has performed 22 GAME_OVERs, suggesting failure to complete a task involving these objects.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 2 (light blue) in a specific order.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Color 2 objects are numerous and appear to be the most frequently moved by actions (e.g., action 3 moves them left). Their positions change significantly, suggesting they are targets for interaction.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"Color 0 objects are the most likely targets for the goal, as they are the only ones that change color or disappear upon interaction, and the agent has failed 22 times, suggesting they are critical to progression.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not confirmed; it may involve collecting all colors or achieving a specific pattern.\",\n    \"The avatar's identity is unknown; it may be implied by the most frequently moved object or the one that changes state.\"\n  ]\n}"
+}

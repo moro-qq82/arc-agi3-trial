@@ -1,0 +1,37 @@
+{
+ "game": "ls20",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.5,
+ "usage": {
+  "prompt_tokens": 5828,
+  "total_tokens": 6223,
+  "completion_tokens": 395,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 11 (orange) and color 12 (blue) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "In Frame clear1_pre, objects 11 and 12 are present and not yet collected. In Frame clear1_post, they are gone, suggesting collection is the goal. The pattern of object disappearance after action 3 (which moves objects down) supports this."
+   },
+   {
+    "description": "The level is cleared when all objects are moved to the bottom row (y=62) or into a specific area.",
+    "confidence": 0.85,
+    "evidence": "In Frame clear1_pre, many objects are at y=17-19. In Frame clear1_post, they are at y=62, suggesting a 'sink' or 'goal zone' at the bottom. The objects in Frame Z are still not at the bottom, indicating the level is not yet cleared."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(id=11)",
+   "rationale": "Object 11 (orange) is present in Frame Z and is not yet collected. Since the goal is likely to collect all objects of color 11 and 12, reaching this object is the most direct next step. Action 3 moves objects down, which is likely the mechanism to collect them."
+  },
+  "uncertainties": [
+   "The exact mechanism for clearing the level is not fully confirmed (e.g., is it collection, or moving to a specific location?).",
+   "It is unclear if the avatar is controlled or if the player is just manipulating objects."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 11 (orange) and color 12 (blue) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame clear1_pre, objects 11 and 12 are present and not yet collected. In Frame clear1_post, they are gone, suggesting collection is the goal. The pattern of object disappearance after action 3 (which moves objects down) supports this.\"\n    },\n    {\n      \"description\": \"The level is cleared when all objects are moved to the bottom row (y=62) or into a specific area.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"In Frame clear1_pre, many objects are at y=17-19. In Frame clear1_post, they are at y=62, suggesting a 'sink' or 'goal zone' at the bottom. The objects in Frame Z are still not at the bottom, indicating the level is not yet cleared.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(id=11)\",\n    \"rationale\": \"Object 11 (orange) is present in Frame Z and is not yet collected. Since the goal is likely to collect all objects of color 11 and 12, reaching this object is the most direct next step. Action 3 moves objects down, which is likely the mechanism to collect them.\"\n  },\n  \"uncertainties\": [\n    \"The exact mechanism for clearing the level is not fully confirmed (e.g., is it collection, or moving to a specific location?).\",\n    \"It is unclear if the avatar is controlled or if the player is just manipulating objects.\"\n  ]\n}"
+}

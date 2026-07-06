@@ -1,0 +1,37 @@
+{
+ "game": "sk48",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.3,
+ "usage": {
+  "prompt_tokens": 3924,
+  "total_tokens": 4299,
+  "completion_tokens": 375,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "4",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 3 (blue) and color 2 (gray) by touching them in order.",
+    "confidence": 0.85,
+    "evidence": "Object 4 (avatar) is positioned near objects of color 3 and 2. Action 7 (which moves avatar down) has high success rate and moves avatar toward lower objects. Objects of color 3 and 2 are clustered in the lower-left and appear to be the only ones not yet collected."
+   },
+   {
+    "description": "Reach and interact with the red (color 8) object at the top-right.",
+    "confidence": 0.6,
+    "evidence": "The red object (id 5) is the only object of its color visible. The avatar is currently at the bottom-left, and action 7 moves it upward, suggesting it might be intended to reach the red object."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "OrderedTouch(colors=[3,2])",
+   "rationale": "The avatar is positioned near objects of color 3 and 2, and action 7 (which moves the avatar down) has a high success rate. Touching objects of color 3 first, then 2, is a logical sequence to clear the level, as these are the only colors not yet collected and are clustered together."
+  },
+  "uncertainties": [
+   "The exact winning condition is not confirmed; it might involve collecting all objects or reaching a specific location.",
+   "The meaning of action 6 is unknown (it never changes the board), and its purpose is unclear."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"4\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 3 (blue) and color 2 (gray) by touching them in order.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Object 4 (avatar) is positioned near objects of color 3 and 2. Action 7 (which moves avatar down) has high success rate and moves avatar toward lower objects. Objects of color 3 and 2 are clustered in the lower-left and appear to be the only ones not yet collected.\"\n    },\n    {\n      \"description\": \"Reach and interact with the red (color 8) object at the top-right.\",\n      \"confidence\": 0.6,\n      \"evidence\": \"The red object (id 5) is the only object of its color visible. The avatar is currently at the bottom-left, and action 7 moves it upward, suggesting it might be intended to reach the red object.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"OrderedTouch(colors=[3,2])\",\n    \"rationale\": \"The avatar is positioned near objects of color 3 and 2, and action 7 (which moves the avatar down) has a high success rate. Touching objects of color 3 first, then 2, is a logical sequence to clear the level, as these are the only colors not yet collected and are clustered together.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not confirmed; it might involve collecting all objects or reaching a specific location.\",\n    \"The meaning of action 6 is unknown (it never changes the board), and its purpose is unclear.\"\n  ]\n}"
+}

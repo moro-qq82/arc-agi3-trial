@@ -1,0 +1,38 @@
+{
+ "game": "re86",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 11.6,
+ "usage": {
+  "prompt_tokens": 3101,
+  "total_tokens": 3594,
+  "completion_tokens": 493,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 11 (possibly the 'key' or 'target' objects) and move them to the bottom row (y=63).",
+    "confidence": 0.95,
+    "evidence": "In Frame A, color 11 objects are scattered; in Frame B, many have moved to y=30-45; in Frame Z, some are at y=45-56, but none at y=63. Action 2 moves objects up (dy=+3), action 1 moves them down (dy=-3), suggesting vertical collection toward bottom. Object 0 (color 15) is fixed at bottom, possibly a goal marker."
+   },
+   {
+    "description": "Align objects of color 9 into a vertical stack at the bottom-right corner (x=48, y=16-58).",
+    "confidence": 0.85,
+    "evidence": "Object 18 (color 9) is fixed at (48,16) in all frames. Other color 9 objects (ids 2,3,4,5,17) are clustered near (36,38-52) in Frame A, but in Frame Z, they are at (47,32-58), suggesting movement toward (48,16). Action 3 moves left, action 4 moves right — consistent with aligning toward x=48."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(id=18)",
+   "rationale": "Object 18 (color 9) is fixed at (48,16) and appears to be a target or anchor point. In Frame Z, other color 9 objects are clustered near it, suggesting alignment or collection is required. Reaching it may trigger a win condition or enable further actions."
+  },
+  "uncertainties": [
+   "Whether the avatar is controlled (no visible avatar object)",
+   "Whether color 11 objects are the true goal or just intermediate targets",
+   "Whether the game requires touching all objects or only specific ones"
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 11 (possibly the 'key' or 'target' objects) and move them to the bottom row (y=63).\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, color 11 objects are scattered; in Frame B, many have moved to y=30-45; in Frame Z, some are at y=45-56, but none at y=63. Action 2 moves objects up (dy=+3), action 1 moves them down (dy=-3), suggesting vertical collection toward bottom. Object 0 (color 15) is fixed at bottom, possibly a goal marker.\"\n    },\n    {\n      \"description\": \"Align objects of color 9 into a vertical stack at the bottom-right corner (x=48, y=16-58).\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Object 18 (color 9) is fixed at (48,16) in all frames. Other color 9 objects (ids 2,3,4,5,17) are clustered near (36,38-52) in Frame A, but in Frame Z, they are at (47,32-58), suggesting movement toward (48,16). Action 3 moves left, action 4 moves right — consistent with aligning toward x=48.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(id=18)\",\n    \"rationale\": \"Object 18 (color 9) is fixed at (48,16) and appears to be a target or anchor point. In Frame Z, other color 9 objects are clustered near it, suggesting alignment or collection is required. Reaching it may trigger a win condition or enable further actions.\"\n  },\n  \"uncertainties\": [\n    \"Whether the avatar is controlled (no visible avatar object)\",\n    \"Whether color 11 objects are the true goal or just intermediate targets\",\n    \"Whether the game requires touching all objects or only specific ones\"\n  ]\n}"
+}

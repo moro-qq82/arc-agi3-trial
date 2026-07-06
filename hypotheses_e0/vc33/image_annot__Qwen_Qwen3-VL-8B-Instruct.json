@@ -1,0 +1,37 @@
+{
+ "game": "vc33",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.9,
+ "usage": {
+  "prompt_tokens": 6385,
+  "total_tokens": 6786,
+  "completion_tokens": 401,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of a specific color (likely the most frequent color, e.g., color 0 or 5) to clear the level.",
+    "confidence": 0.9,
+    "evidence": "Levels are cleared when objects of a specific color are collected (e.g., in clear1_pre, color 4 objects are present; in clear2_pre, color 5 objects are present). The board state changes significantly after collection, and the level is cleared immediately after the last object of that color is collected."
+   },
+   {
+    "description": "Touch all objects of a specific color in a specific order (e.g., orderedTouch(colors=[4,5,7,9,11,14])) to clear the level.",
+    "confidence": 0.7,
+    "evidence": "The object colors change in a specific sequence during level clearing (e.g., color 4, then 5, then 7, then 9, then 11, then 14). This suggests an ordered touch requirement."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "OrderedTouch(colors=[4,5,7,9,11,14])",
+   "rationale": "The level is cleared when objects of specific colors are touched in a specific order. The current board has objects of colors 4, 5, 7, 9, 11, and 14. Touching them in this order is likely the winning condition."
+  },
+  "uncertainties": [
+   "The exact winning condition is not fully confirmed; it could be a combination of collecting and ordering.",
+   "The avatar's identity is unknown; it may be implied by the object that moves or changes state."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of a specific color (likely the most frequent color, e.g., color 0 or 5) to clear the level.\",\n      \"confidence\": 0.9,\n      \"evidence\": \"Levels are cleared when objects of a specific color are collected (e.g., in clear1_pre, color 4 objects are present; in clear2_pre, color 5 objects are present). The board state changes significantly after collection, and the level is cleared immediately after the last object of that color is collected.\"\n    },\n    {\n      \"description\": \"Touch all objects of a specific color in a specific order (e.g., orderedTouch(colors=[4,5,7,9,11,14])) to clear the level.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The object colors change in a specific sequence during level clearing (e.g., color 4, then 5, then 7, then 9, then 11, then 14). This suggests an ordered touch requirement.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"OrderedTouch(colors=[4,5,7,9,11,14])\",\n    \"rationale\": \"The level is cleared when objects of specific colors are touched in a specific order. The current board has objects of colors 4, 5, 7, 9, 11, and 14. Touching them in this order is likely the winning condition.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not fully confirmed; it could be a combination of collecting and ordering.\",\n    \"The avatar's identity is unknown; it may be implied by the object that moves or changes state.\"\n  ]\n}"
+}

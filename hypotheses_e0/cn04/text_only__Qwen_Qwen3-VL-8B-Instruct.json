@@ -1,0 +1,38 @@
+{
+ "game": "cn04",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.9,
+ "usage": {
+  "prompt_tokens": 1888,
+  "total_tokens": 2329,
+  "completion_tokens": 441,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (blue) by touching them in order.",
+    "confidence": 0.85,
+    "evidence": "Object 1 (color 0) appears in all frames, and its size increased from 135 to 17 to 26, suggesting it's being collected or merged. Action 5 (used 978 times) causes significant object movement, including (1,-1) and (6,-6) shifts, which may indicate collection mechanics. The game has 6 levels, and 15 game overs suggest failure to complete a subgoal."
+   },
+   {
+    "description": "Match or align objects of specific colors to trigger a win condition.",
+    "confidence": 0.7,
+    "evidence": "Object 0 (color 14) remains in place but changes size, suggesting it's a target. Object 6 (color 8) appears in all frames, possibly a fixed obstacle or goal marker. Action 5 causes large shifts, including (6,-6), which may imply alignment or matching."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "Object 1 (color 0) is the only object that consistently changes size and position across frames, suggesting it is the primary collectible. Touching all color 0 objects is the most likely subgoal given the high usage of action 5 (which moves objects) and the game's failure rate when this subgoal is not met."
+  },
+  "uncertainties": [
+   "The avatar is not clearly defined; it may be implied by object movement or player interaction.",
+   "The exact win condition is not confirmed; it may involve alignment, collection, or triggering a state change.",
+   "The meaning of action 5's (6,-6) movement is unclear; it may be a key mechanic for solving the level."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (blue) by touching them in order.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Object 1 (color 0) appears in all frames, and its size increased from 135 to 17 to 26, suggesting it's being collected or merged. Action 5 (used 978 times) causes significant object movement, including (1,-1) and (6,-6) shifts, which may indicate collection mechanics. The game has 6 levels, and 15 game overs suggest failure to complete a subgoal.\"\n    },\n    {\n      \"description\": \"Match or align objects of specific colors to trigger a win condition.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Object 0 (color 14) remains in place but changes size, suggesting it's a target. Object 6 (color 8) appears in all frames, possibly a fixed obstacle or goal marker. Action 5 causes large shifts, including (6,-6), which may imply alignment or matching.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"Object 1 (color 0) is the only object that consistently changes size and position across frames, suggesting it is the primary collectible. Touching all color 0 objects is the most likely subgoal given the high usage of action 5 (which moves objects) and the game's failure rate when this subgoal is not met.\"\n  },\n  \"uncertainties\": [\n    \"The avatar is not clearly defined; it may be implied by object movement or player interaction.\",\n    \"The exact win condition is not confirmed; it may involve alignment, collection, or triggering a state change.\",\n    \"The meaning of action 5's (6,-6) movement is unclear; it may be a key mechanic for solving the level.\"\n  ]\n}"
+}

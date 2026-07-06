@@ -1,0 +1,36 @@
+{
+ "game": "lp85",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.7,
+ "usage": {
+  "prompt_tokens": 7692,
+  "total_tokens": 7975,
+  "completion_tokens": 283,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of a specific color (e.g., color 5) to clear the level.",
+    "confidence": 0.9,
+    "evidence": "Levels clear when all objects of a specific color (e.g., color 5) are collected, as seen in clear1_pre and clear2_pre where color 5 objects are present and then disappear after clearing."
+   },
+   {
+    "description": "Match colors in a specific order to clear the level.",
+    "confidence": 0.7,
+    "evidence": "The board state changes significantly between clear1_pre and clear2_pre, suggesting a sequence of actions or color matching is required."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=5)",
+   "rationale": "In the current state (Frame Z), color 5 objects are still present. Since levels clear when all objects of a specific color are collected, touching all color 5 objects is the most likely next step to clear the level."
+  },
+  "uncertainties": [
+   "The exact mechanism of level clearing is not fully confirmed; it could involve other conditions such as matching colors or specific object interactions."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of a specific color (e.g., color 5) to clear the level.\",\n      \"confidence\": 0.9,\n      \"evidence\": \"Levels clear when all objects of a specific color (e.g., color 5) are collected, as seen in clear1_pre and clear2_pre where color 5 objects are present and then disappear after clearing.\"\n    },\n    {\n      \"description\": \"Match colors in a specific order to clear the level.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The board state changes significantly between clear1_pre and clear2_pre, suggesting a sequence of actions or color matching is required.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=5)\",\n    \"rationale\": \"In the current state (Frame Z), color 5 objects are still present. Since levels clear when all objects of a specific color are collected, touching all color 5 objects is the most likely next step to clear the level.\"\n  },\n  \"uncertainties\": [\n    \"The exact mechanism of level clearing is not fully confirmed; it could involve other conditions such as matching colors or specific object interactions.\"\n  ]\n}"
+}

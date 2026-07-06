@@ -1,0 +1,37 @@
+{
+ "game": "tn36",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.5,
+ "usage": {
+  "prompt_tokens": 3796,
+  "total_tokens": 4092,
+  "completion_tokens": 296,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all yellow objects (id 13) by touching them.",
+    "confidence": 0.95,
+    "evidence": "Yellow objects (id 13) are the only objects that change color from yellow to black in Frame B, suggesting they are collectible. The agent has not collected them yet, and the game is not over."
+   },
+   {
+    "description": "Touch all objects of color 9 (blue) to complete the level.",
+    "confidence": 0.85,
+    "evidence": "Objects of color 9 are present and their size changes, suggesting they are interactive. The agent has not touched them all yet."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=13)",
+   "rationale": "The yellow objects (id 13) are the only objects that change color, indicating they are the target for collection. Touching them is the most direct way to progress toward the goal."
+  },
+  "uncertainties": [
+   "The exact winning condition is not confirmed; it could be collecting all yellow objects or touching all blue objects.",
+   "The agent's avatar is not clearly identified, making it difficult to determine if movement is required."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all yellow objects (id 13) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Yellow objects (id 13) are the only objects that change color from yellow to black in Frame B, suggesting they are collectible. The agent has not collected them yet, and the game is not over.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 9 (blue) to complete the level.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Objects of color 9 are present and their size changes, suggesting they are interactive. The agent has not touched them all yet.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=13)\",\n    \"rationale\": \"The yellow objects (id 13) are the only objects that change color, indicating they are the target for collection. Touching them is the most direct way to progress toward the goal.\"\n  },\n  \"uncertainties\": [\n    \"The exact winning condition is not confirmed; it could be collecting all yellow objects or touching all blue objects.\",\n    \"The agent's avatar is not clearly identified, making it difficult to determine if movement is required.\"\n  ]\n}"
+}

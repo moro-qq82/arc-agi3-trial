@@ -1,0 +1,37 @@
+{
+ "game": "g50t",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.0,
+ "usage": {
+  "prompt_tokens": 2158,
+  "total_tokens": 2552,
+  "completion_tokens": 394,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 9 (the most frequent color, appearing in multiple objects) to clear the level.",
+    "confidence": 0.85,
+    "evidence": "Color 9 appears in multiple objects (ids 2,3,4,5,6,7,8,9,10) and its size/position changes across frames, suggesting it's the target. The agent's actions (especially action 2 and 4) move objects in directions that suggest collection or alignment."
+   },
+   {
+    "description": "Align objects of color 9 into a contiguous horizontal line along the bottom row (y=63).",
+    "confidence": 0.75,
+    "evidence": "In Frame A, color 9 objects are scattered; in Frame Z, they are mostly clustered along y=63. Action 2 and 4 show strong horizontal movement patterns (dx=6, dx=-6, dx=0), suggesting alignment is the goal."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=9)",
+   "rationale": "The agent has been moving objects of color 9 horizontally and vertically, and the goal likely involves collecting or aligning them. Touching all color 9 objects is the most direct subgoal to progress toward completion, given the observed movement patterns and the fact that the level is not yet cleared."
+  },
+  "uncertainties": [
+   "The avatar is not clearly identified; it may be implied by the object with the most movement or the one that changes state.",
+   "The game might involve a hidden condition (e.g., triggering a switch or sequence) that is not yet visible in the observations."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 9 (the most frequent color, appearing in multiple objects) to clear the level.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Color 9 appears in multiple objects (ids 2,3,4,5,6,7,8,9,10) and its size/position changes across frames, suggesting it's the target. The agent's actions (especially action 2 and 4) move objects in directions that suggest collection or alignment.\"\n    },\n    {\n      \"description\": \"Align objects of color 9 into a contiguous horizontal line along the bottom row (y=63).\",\n      \"confidence\": 0.75,\n      \"evidence\": \"In Frame A, color 9 objects are scattered; in Frame Z, they are mostly clustered along y=63. Action 2 and 4 show strong horizontal movement patterns (dx=6, dx=-6, dx=0), suggesting alignment is the goal.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=9)\",\n    \"rationale\": \"The agent has been moving objects of color 9 horizontally and vertically, and the goal likely involves collecting or aligning them. Touching all color 9 objects is the most direct subgoal to progress toward completion, given the observed movement patterns and the fact that the level is not yet cleared.\"\n  },\n  \"uncertainties\": [\n    \"The avatar is not clearly identified; it may be implied by the object with the most movement or the one that changes state.\",\n    \"The game might involve a hidden condition (e.g., triggering a switch or sequence) that is not yet visible in the observations.\"\n  ]\n}"
+}

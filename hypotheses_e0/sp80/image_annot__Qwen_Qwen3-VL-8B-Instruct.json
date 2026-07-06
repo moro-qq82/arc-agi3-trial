@@ -1,0 +1,37 @@
+{
+ "game": "sp80",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.7,
+ "usage": {
+  "prompt_tokens": 3963,
+  "total_tokens": 4305,
+  "completion_tokens": 342,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 11 (yellow) and color 14 (black) by touching them in order.",
+    "confidence": 0.85,
+    "evidence": "In frame clear1_pre, objects of color 11 are present and the level was cleared. In frame Z, objects of color 11 and 14 are still present, suggesting they are the target. The action statistics show movement patterns consistent with collecting objects."
+   },
+   {
+    "description": "Touch all objects of color 11 (yellow) and then color 14 (black) in sequence.",
+    "confidence": 0.75,
+    "evidence": "The object colors 11 and 14 are consistently present across frames. The action statistics show movement patterns that suggest the agent is trying to reach specific objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "OrderedTouch(colors=[11,14])",
+   "rationale": "Based on the goal hypotheses, the agent should touch all objects of color 11 first, then color 14. This is consistent with the observed movement patterns and the fact that the level was cleared after touching these objects."
+  },
+  "uncertainties": [
+   "The exact nature of the avatar is unclear, as no object is consistently highlighted or controlled.",
+   "The game might involve other objectives not yet observed, such as avoiding certain colors or collecting specific items."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 11 (yellow) and color 14 (black) by touching them in order.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"In frame clear1_pre, objects of color 11 are present and the level was cleared. In frame Z, objects of color 11 and 14 are still present, suggesting they are the target. The action statistics show movement patterns consistent with collecting objects.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 11 (yellow) and then color 14 (black) in sequence.\",\n      \"confidence\": 0.75,\n      \"evidence\": \"The object colors 11 and 14 are consistently present across frames. The action statistics show movement patterns that suggest the agent is trying to reach specific objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"OrderedTouch(colors=[11,14])\",\n    \"rationale\": \"Based on the goal hypotheses, the agent should touch all objects of color 11 first, then color 14. This is consistent with the observed movement patterns and the fact that the level was cleared after touching these objects.\"\n  },\n  \"uncertainties\": [\n    \"The exact nature of the avatar is unclear, as no object is consistently highlighted or controlled.\",\n    \"The game might involve other objectives not yet observed, such as avoiding certain colors or collecting specific items.\"\n  ]\n}"
+}

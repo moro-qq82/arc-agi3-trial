@@ -1,0 +1,32 @@
+{
+ "game": "wa30",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.0,
+ "usage": {
+  "prompt_tokens": 3109,
+  "total_tokens": 3435,
+  "completion_tokens": 326,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (green) by touching them.",
+    "confidence": 0.95,
+    "evidence": "Object 10 (color 0) appears in Frame A, disappears in Frame B, and reappears in Frame Z with a different color (7). Object 11 (color 0) appears in Frame B and is present in Frame Z. The agent has performed actions that change the board state, and the game ends when the agent fails to progress, suggesting a collection goal. The green objects are the only ones that change color or disappear and reappear, indicating they are the target."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "The only objects that change state or disappear and reappear are the green ones (color 0). The agent has performed actions that change the board, and the game ends when the agent fails to progress, suggesting a collection goal. Touching all green objects is the most likely subgoal to achieve progress."
+  },
+  "uncertainties": [
+   "It is unclear if the agent controls an avatar or if the actions are performed by an external force.",
+   "The exact meaning of the color changes (e.g., object 10 changing from 0 to 7) is not known, but it is likely related to the collection goal."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (green) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Object 10 (color 0) appears in Frame A, disappears in Frame B, and reappears in Frame Z with a different color (7). Object 11 (color 0) appears in Frame B and is present in Frame Z. The agent has performed actions that change the board state, and the game ends when the agent fails to progress, suggesting a collection goal. The green objects are the only ones that change color or disappear and reappear, indicating they are the target.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"The only objects that change state or disappear and reappear are the green ones (color 0). The agent has performed actions that change the board, and the game ends when the agent fails to progress, suggesting a collection goal. Touching all green objects is the most likely subgoal to achieve progress.\"\n  },\n  \"uncertainties\": [\n    \"It is unclear if the agent controls an avatar or if the actions are performed by an external force.\",\n    \"The exact meaning of the color changes (e.g., object 10 changing from 0 to 7) is not known, but it is likely related to the collection goal.\"\n  ]\n}"
+}

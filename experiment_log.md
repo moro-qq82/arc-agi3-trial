@@ -1,5 +1,132 @@
 # 実験ログ
 
+## exp_008: 案B Run1/Run2 評価 — 「編集可能な資産は破壊される」「thinking は出力予算不足」（2026-07-05）
+
+### Run1: coder + プリミティブ同梱（runs_b/ls20_20260705_160644、3h切れ）
+
+- 46R・1360呼・2490万tok・12手・0レベル。verify 12/12 fail（最終engineは恒等）
+- **敗因: 同梱したプリミティブと実例をファイルごと削除**し、壊れた自作版で上書き
+  （`state['frame']`という存在しないキー、「クラッシュ防止のため」恒等predictに後退）。
+  プリミティブ路線は「試されて失敗」でなく「試される前に破壊」
+- 教訓: このクラスのモデルは編集可能ファイルの資産を必ず壊す
+
+### Run2: thinking（runs_b/ls20_20260705_203947、3167sで停止）
+
+- **公平なテストになっていない**。60Rでtool call19回のみ、yieldほぼ全て"(no content)"、
+  `<tool_call>`文字列の漏出1件。completion平均3522tok/呼 ≒ max_tokens=4096に
+  **思考の途中で衝突**して空応答化。3167sで停止したのは wall time でなく
+  max_controller_rounds=60 到達（空yieldがラウンドを浪費）
+
+### 対策（実装済み）
+
+1. プリミティブを保護モジュール `wm_lib.py` に隔離（PROTECTED、編集不可）。
+   engine テンプレートは `from wm_lib import ...` + predict骨格 + コメント実例のみ
+2. Profile に max_tokens を追加（3090-think=16384）。context予算も連動。
+   `--max-tokens` CLI 追加
+3. コントローラに空yield 3連続で異常終了（設定不備の早期検出）
+
+### 再テスト手順
+
+- Run1': `python3 -m agent_b.run_b --game ls20 --wall-time 10800`
+- Run2': thinking用vLLMで `--profile 3090-think --temperature 0.6 --wall-time 10800
+  --max-rounds 100`
+
+## exp_007: 案B 2回目フルラン — モデル能力限界の特定と2系統対策（2026-07-05）
+
+### ラン概要（runs_b/ls20_20260705_124655、exp_006対策全部入り、wall 10800s）
+
+- 3時間（時間切れ）・40ラウンド・LLM 1299回・2440万プロンプトトークン・107手・0レベル
+
+### 診断: 足場は機能、残る壁は「オントロジーの跳躍」でモデル能力限界
+
+- exp_006対策は全て機能: analyze_transitions を8回以上実行（moved d=(0,-5) 等の
+  オブジェクト要約を初期から見ている）、hex誤診消滅、空転も減少。
+  verification は「step1がゲージ2セルのみ不一致」まで接近
+- しかし「moved: color=9 d=(+0,-5)」の証拠を見ながら、書くコードは一貫して
+  **絶対座標のピクセル領域変換**（for row in range(40,50)...）。NOTES.md も
+  「Action1は領域(34,40)-(38,49)の3→12/9変換」というピクセル変換オントロジーのまま。
+  「動くオブジェクトの位置を状態に持つ」概念化に3時間で一度も到達せず
+- 結論: プロンプトでは埋まらない。欠落能力（観測→オブジェクト中心表現）は
+  **案Aの記号機構が決定論的に持つもの**（「案Aの上に増築」路線の実証）
+
+### 対策（2系統並行、実装済み）
+
+1. **reasoning系の能力検証**: PROFILE `3090-think`（Qwen3-30B-A3B-Thinking AWQ、
+   tool-call-parser=hermes、reasoning-parser=qwen3、temp 0.6）。コード変更なしで
+   「thinking がオントロジーの壁を越えるか」を切り分け
+2. **オブジェクト操作プリミティブの同梱**: engine テンプレートに検証済みの
+   find_objects / move_cells（衝突・境界判定込み）/ recolor_cells /
+   recolor_leftmost（ゲージ消費）と、移動ゲームの実例（コメント）を同梱。
+   LLM の仕事を「表現の発明」から「プリミティブの合成とパラメータ調整」に縮小
+
+### 次の判断材料
+
+- thinking + プリミティブでも verify PASS に至らない場合: LLM の役割を
+  ゴール仮説生成（案C改）に縮小し、遷移規則はプログラム帰納（案A v2）に移管する
+
+## exp_006: 案B 初の実機フルラン評価と対策（2026-07-04〜05）
+
+### ラン概要（runs_b/ls20_20260704_225010、Qwen3-Coder-30B-A3B AWQ @3090）
+
+- 61分（時間切れ）・14ラウンド・LLM 489回呼出・980万プロンプトトークン
+- 実手数26・0レベル。最終 engine=恒等関数・is_level_complete=False・プランナー未着手
+
+### 診断: 詰まったのは「世界モデル生成」、ゴール特定には未到達
+
+内訳（Python力ではなく帰納と仮説管理の欠落）:
+
+1. **state_io は成功**（reconstruction 26/26 パス）。インフラも全て機能
+   （execute_plan 使用・mismatch artifact 生成まで確認）
+2. **差分→一般規則の帰納に失敗**: round 4 で「action 1 は rows 40-41 が 3→12、
+   42-44 が 3→9」と正しく観察したのに、最初の遷移の**絶対座標をハードコード**。
+   状態依存で変化セルが動くため全遷移には合わず 26/26 fail のまま
+3. **矛盾でツールを疑う**: diff の hex 表記 `3->C` を自分の10進分析(12)と照合できず
+   「エンコーディングバグ／検証器が壊れている」と誤診 → NOTES.md に「検証は別問題、
+   ゲームプレイに集中」と記録し世界モデルを放棄（検証主導の根幹を自ら破棄）
+4. **空転**: 無変更のまま同一 verify を8回以上連続実行するなどターン浪費
+
+### 対策（実装済み）
+
+- `analyze_transitions.py`（固定ヘルパー・PROTECTED）: アクション毎に
+  オブジェクトレベルの変化（moved/appeared/vanished/recolor、10進表記）を全遷移
+  横断で要約。帰納の材料整形をコードが肩代わり
+- `ascii_diff` を10進表記に変更（hex 誤診の根絶）
+- SYSTEM_PROMPT に「絶対座標ハードコード禁止（規則は状態から計算）」
+  「hex/10進の表記規約」「analyze_transitions を predict 前に必読」を明記
+- agent_loop に空転ガード: 編集を挟まず同一コマンド3回で警告、5回で強制yield
+- README_B に prefix caching 確認手順（プリフィル支配の緩和）
+
+### 次の判断材料
+
+- 上記の足場強化でも規則帰納で詰まる場合: 仮説立案を reasoning 系モデル、
+  コード編集を coder に分ける2モデル構成、または 48GB 化を検討
+
+## exp_005: 案B 骨格実装（実行可能世界モデル合成・ローカルLLM版）（2026-07-04）
+
+### 経緯
+
+- 案E評定の知見: 数枚の静止画では「何のActionで何が起きたか」が分からず、初見ゲームの
+  ゴール仮説立案は人間でも困難 → **案E/Cは保留、案A活用+案Bへ**
+- arXiv:2605.05138 の公式コード（astroseger/arc-3-agents-baseline1）は **README と結果表
+  のみで本体未公開**（"released after acceptance"）→ 論文記述から `agent_b/` として再実装
+
+### 実装（`agent_b/`、詳細は `agent_b/README_B.md`）
+
+- コントローラ（定型プロンプト送出のみ）／server-client 隔離ゲームサーバ（遷移を
+  transitions.jsonl に全記録、レベル予算=人間中央値×5 を enforcement）／世界モデル
+  3テンプレ（state_io・engine・planner）＋検証器2種＋プラン実行器（予測≠観測で即停止）
+  ／自前ツールループ（OpenAI互換 tool calling、文脈間引き+NOTES.md 外部記憶）
+- モデル切替は config プロファイルのみ: `3090`=Qwen3-Coder-30B-A3B AWQ(32k) /
+  `rtx6000`=同FP8(131k)。`--model` で任意上書き
+- `--mock` で LLM なしのパイプライン疎通確認が可能
+
+### 未検証（次回）
+
+- [ ] `python3 -m compileall agent_b` 構文チェック（今セッションはサンドボックスがWSL
+      マウント不可のため未実行）
+- [ ] `python3 -m agent_b.run_b --game ls20 --mock` 疎通
+- [ ] vLLM + 3090 実機で ls20 1ゲーム
+
 ## exp_004: 案A v3（予算メーター + WIN後最短再走）（2026-07-04）
 
 ### 確定した公式仕様（.venv の arc_agi/scorecard.py + arcengine/base_game.py 実読）

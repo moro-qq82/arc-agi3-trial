@@ -1,0 +1,37 @@
+{
+ "game": "dc22",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.5,
+ "usage": {
+  "prompt_tokens": 3995,
+  "total_tokens": 4382,
+  "completion_tokens": 387,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (black) by touching them.",
+    "confidence": 0.85,
+    "evidence": "Color 0 objects are scattered and appear to be the only ones that can be moved or interacted with (e.g., action 6 moves them significantly). The game has 10 GAME_OVERs, suggesting failure to complete a collection task. The agent has not yet collected all color 0 objects (e.g., object 5 in Frame Z is still present)."
+   },
+   {
+    "description": "Touch all objects of color 2 (light blue) in a specific order.",
+    "confidence": 0.6,
+    "evidence": "Color 2 objects (ids 8, 9, 12) are small and appear to be collectible. Action 3 moves them left, and action 2 moves them up. The agent may need to touch them in a specific sequence to progress."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "The most likely goal is to collect all color 0 objects, as they are the only ones that can be moved significantly (action 6) and are scattered across the board. The agent has not yet collected them all (object 5 in Frame Z is still present), and the game has failed 10 times, suggesting this is the critical subgoal."
+  },
+  "uncertainties": [
+   "The exact nature of the avatar is unknown (no object is consistently moved by actions).",
+   "The game might require a specific sequence of color touches, not just collecting all color 0 objects."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (black) by touching them.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Color 0 objects are scattered and appear to be the only ones that can be moved or interacted with (e.g., action 6 moves them significantly). The game has 10 GAME_OVERs, suggesting failure to complete a collection task. The agent has not yet collected all color 0 objects (e.g., object 5 in Frame Z is still present).\"\n    },\n    {\n      \"description\": \"Touch all objects of color 2 (light blue) in a specific order.\",\n      \"confidence\": 0.6,\n      \"evidence\": \"Color 2 objects (ids 8, 9, 12) are small and appear to be collectible. Action 3 moves them left, and action 2 moves them up. The agent may need to touch them in a specific sequence to progress.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"The most likely goal is to collect all color 0 objects, as they are the only ones that can be moved significantly (action 6) and are scattered across the board. The agent has not yet collected them all (object 5 in Frame Z is still present), and the game has failed 10 times, suggesting this is the critical subgoal.\"\n  },\n  \"uncertainties\": [\n    \"The exact nature of the avatar is unknown (no object is consistently moved by actions).\",\n    \"The game might require a specific sequence of color touches, not just collecting all color 0 objects.\"\n  ]\n}"
+}

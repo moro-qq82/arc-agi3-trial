@@ -1,0 +1,43 @@
+{
+ "game": "ls20",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 11.8,
+ "usage": {
+  "prompt_tokens": 4514,
+  "total_tokens": 4996,
+  "completion_tokens": 482,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 3, as their count and size decrease over time and they are often the last to disappear before level clear.",
+    "confidence": 0.85,
+    "evidence": "In Frame A, there are 3 objects of color 3 (id 0, 6, 15). In Frame B, only id 0 remains. In Frame clear1_pre, id 0 is still present but smaller. In Frame clear1_post, id 0 is gone. This suggests color 3 objects are targets to be collected or eliminated."
+   },
+   {
+    "description": "Touch all objects of color 9, as they appear to be persistent and often remain after level clear.",
+    "confidence": 0.7,
+    "evidence": "Color 9 objects (ids 6, 7, 9, 10, 11, 13, 14, 15) are present in all frames and do not disappear after level clear. They may be obstacles or required to be interacted with."
+   },
+   {
+    "description": "The goal is to clear the board by removing all objects, as the board state changes significantly between frames and levels are cleared after object removal.",
+    "confidence": 0.6,
+    "evidence": "Frame clear1_pre shows many objects, and Frame clear1_post shows a completely different board with fewer objects. This suggests the goal is to remove all objects."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=3)",
+   "rationale": "Color 3 objects are the most dynamic and appear to be the last to disappear before level clear. Touching them may be required to complete the level, as their size and count decrease over time."
+  },
+  "uncertainties": [
+   "It is unclear if the avatar is controlled or if actions are performed by the agent.",
+   "The exact meaning of the actions (1-4) is unknown, but their effects suggest movement or object manipulation.",
+   "The game may involve multiple objectives, and the current hypothesis may be incomplete."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 3, as their count and size decrease over time and they are often the last to disappear before level clear.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"In Frame A, there are 3 objects of color 3 (id 0, 6, 15). In Frame B, only id 0 remains. In Frame clear1_pre, id 0 is still present but smaller. In Frame clear1_post, id 0 is gone. This suggests color 3 objects are targets to be collected or eliminated.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 9, as they appear to be persistent and often remain after level clear.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Color 9 objects (ids 6, 7, 9, 10, 11, 13, 14, 15) are present in all frames and do not disappear after level clear. They may be obstacles or required to be interacted with.\"\n    },\n    {\n      \"description\": \"The goal is to clear the board by removing all objects, as the board state changes significantly between frames and levels are cleared after object removal.\",\n      \"confidence\": 0.6,\n      \"evidence\": \"Frame clear1_pre shows many objects, and Frame clear1_post shows a completely different board with fewer objects. This suggests the goal is to remove all objects.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=3)\",\n    \"rationale\": \"Color 3 objects are the most dynamic and appear to be the last to disappear before level clear. Touching them may be required to complete the level, as their size and count decrease over time.\"\n  },\n  \"uncertainties\": [\n    \"It is unclear if the avatar is controlled or if actions are performed by the agent.\",\n    \"The exact meaning of the actions (1-4) is unknown, but their effects suggest movement or object manipulation.\",\n    \"The game may involve multiple objectives, and the current hypothesis may be incomplete.\"\n  ]\n}"
+}

@@ -1,0 +1,24 @@
+{
+  "game": "ls20",
+  "model": "cpatonn/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+  "state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 7,
+  "actions_used": 12,
+  "level_events": [],
+  "baseline_actions": [
+    22,
+    123,
+    73,
+    84,
+    96,
+    192,
+    186
+  ],
+  "controller_rounds": 29,
+  "llm_calls": 1118,
+  "prompt_tokens": 21936833,
+  "completion_tokens": 755882,
+  "wall_seconds": 10884.6,
+  "workspace": "/home/ubuntu/project/arc-agi3-trial/runs_b/ls20_20260706_054848"
+}

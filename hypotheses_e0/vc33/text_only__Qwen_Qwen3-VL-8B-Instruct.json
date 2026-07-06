@@ -1,0 +1,37 @@
+{
+ "game": "vc33",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.8,
+ "usage": {
+  "prompt_tokens": 4555,
+  "total_tokens": 4902,
+  "completion_tokens": 347,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 4, as they are the only ones that disappear after being touched in clear1_pre and clear2_pre.",
+    "confidence": 0.9,
+    "evidence": "In clear1_pre, object 7 (color 4) disappears after being touched. In clear2_pre, object 11 (color 4) disappears after being touched. In Frame Z, color 4 objects remain, suggesting they are the target."
+   },
+   {
+    "description": "Clear the board by touching all objects of color 0, as they are the most numerous and disappear in clear1_pre and clear2_pre.",
+    "confidence": 0.7,
+    "evidence": "In clear1_pre, object 0 (color 0) disappears. In clear2_pre, object 0 (color 0) disappears. In Frame Z, color 0 objects remain, suggesting they are the target."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=4)",
+   "rationale": "Color 4 objects are the only ones that disappear after being touched in clear1_pre and clear2_pre, suggesting they are the target. Frame Z shows color 4 objects still present, indicating they are not yet collected."
+  },
+  "uncertainties": [
+   "The avatar's identity is unknown; it may be implied by object movement or interaction.",
+   "The game may require collecting multiple colors, not just color 4."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 4, as they are the only ones that disappear after being touched in clear1_pre and clear2_pre.\",\n      \"confidence\": 0.9,\n      \"evidence\": \"In clear1_pre, object 7 (color 4) disappears after being touched. In clear2_pre, object 11 (color 4) disappears after being touched. In Frame Z, color 4 objects remain, suggesting they are the target.\"\n    },\n    {\n      \"description\": \"Clear the board by touching all objects of color 0, as they are the most numerous and disappear in clear1_pre and clear2_pre.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"In clear1_pre, object 0 (color 0) disappears. In clear2_pre, object 0 (color 0) disappears. In Frame Z, color 0 objects remain, suggesting they are the target.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=4)\",\n    \"rationale\": \"Color 4 objects are the only ones that disappear after being touched in clear1_pre and clear2_pre, suggesting they are the target. Frame Z shows color 4 objects still present, indicating they are not yet collected.\"\n  },\n  \"uncertainties\": [\n    \"The avatar's identity is unknown; it may be implied by object movement or interaction.\",\n    \"The game may require collecting multiple colors, not just color 4.\"\n  ]\n}"
+}

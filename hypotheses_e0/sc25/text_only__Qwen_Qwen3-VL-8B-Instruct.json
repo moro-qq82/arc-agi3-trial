@@ -1,0 +1,38 @@
+{
+ "game": "sc25",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.7,
+ "usage": {
+  "prompt_tokens": 3207,
+  "total_tokens": 3524,
+  "completion_tokens": 317,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (which appear to be 'power-ups' or 'keys')",
+    "confidence": 0.85,
+    "evidence": "Color 0 objects are frequently changing positions and are the only ones that seem to be 'consumed' or 'moved' by actions. Their disappearance or relocation correlates with progress."
+   },
+   {
+    "description": "Touch all objects of color 14 (which appear to be 'obstacles' or 'fixed barriers')",
+    "confidence": 0.7,
+    "evidence": "Color 14 objects remain stationary and are often adjacent to color 0 objects. Their positions are unchanged across frames, suggesting they are not collectible but may need to be 'interacted with' to progress."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "Color 0 objects are the only ones that appear to be consumed or moved by actions, and their presence correlates with game progression. Touching all of them is likely the winning condition."
+  },
+  "uncertainties": [
+   "Whether the avatar is controlled by the player (no clear avatar object)",
+   "Whether color 14 objects are obstacles or part of the goal",
+   "Whether the game requires a specific sequence of color interactions"
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (which appear to be 'power-ups' or 'keys')\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Color 0 objects are frequently changing positions and are the only ones that seem to be 'consumed' or 'moved' by actions. Their disappearance or relocation correlates with progress.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 14 (which appear to be 'obstacles' or 'fixed barriers')\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Color 14 objects remain stationary and are often adjacent to color 0 objects. Their positions are unchanged across frames, suggesting they are not collectible but may need to be 'interacted with' to progress.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"Color 0 objects are the only ones that appear to be consumed or moved by actions, and their presence correlates with game progression. Touching all of them is likely the winning condition.\"\n  },\n  \"uncertainties\": [\n    \"Whether the avatar is controlled by the player (no clear avatar object)\",\n    \"Whether color 14 objects are obstacles or part of the goal\",\n    \"Whether the game requires a specific sequence of color interactions\"\n  ]\n}"
+}

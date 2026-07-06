@@ -1,0 +1,37 @@
+{
+ "game": "cd82",
+ "condition": "text_only",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.5,
+ "usage": {
+  "prompt_tokens": 3510,
+  "total_tokens": 3908,
+  "completion_tokens": 398,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (blue) to clear the level.",
+    "confidence": 0.95,
+    "evidence": "In Frame A, there are 12 objects of color 0. In Frame clear1_pre, only 1 object of color 0 remains. In Frame clear1_post, 12 new objects of color 0 appear, suggesting a reset or collection mechanic. The level clears after color 0 objects are collected or transformed."
+   },
+   {
+    "description": "Touch all objects of color 15 (purple) in a specific order to trigger a level-clearing event.",
+    "confidence": 0.85,
+    "evidence": "Color 15 objects are present in all frames. In Frame clear1_pre, color 15 objects are clustered in the middle, and in Frame clear1_post, they are scattered. This suggests interaction with color 15 objects may be required to clear the level."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "Color 0 objects are the only ones that appear to be 'collected' or 'removed' during level completion. In Frame clear1_pre, only one color 0 object remains, and in Frame clear1_post, 12 new color 0 objects appear, suggesting that collecting color 0 objects is the key to progressing. The agent should prioritize touching all color 0 objects to trigger the level clear."
+  },
+  "uncertainties": [
+   "The avatar's identity is not clear; it may be implied by object movement or interaction.",
+   "The exact mechanism of level clearing is not fully understood; it may involve multiple conditions."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (blue) to clear the level.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, there are 12 objects of color 0. In Frame clear1_pre, only 1 object of color 0 remains. In Frame clear1_post, 12 new objects of color 0 appear, suggesting a reset or collection mechanic. The level clears after color 0 objects are collected or transformed.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 15 (purple) in a specific order to trigger a level-clearing event.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Color 15 objects are present in all frames. In Frame clear1_pre, color 15 objects are clustered in the middle, and in Frame clear1_post, they are scattered. This suggests interaction with color 15 objects may be required to clear the level.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"Color 0 objects are the only ones that appear to be 'collected' or 'removed' during level completion. In Frame clear1_pre, only one color 0 object remains, and in Frame clear1_post, 12 new color 0 objects appear, suggesting that collecting color 0 objects is the key to progressing. The agent should prioritize touching all color 0 objects to trigger the level clear.\"\n  },\n  \"uncertainties\": [\n    \"The avatar's identity is not clear; it may be implied by object movement or interaction.\",\n    \"The exact mechanism of level clearing is not fully understood; it may involve multiple conditions.\"\n  ]\n}"
+}

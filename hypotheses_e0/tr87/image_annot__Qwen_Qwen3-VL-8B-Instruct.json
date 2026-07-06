@@ -1,0 +1,37 @@
+{
+ "game": "tr87",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.7,
+ "usage": {
+  "prompt_tokens": 3883,
+  "total_tokens": 4234,
+  "completion_tokens": 351,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "click-puzzle",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Match or align the black shapes in the top grid with the corresponding shapes in the bottom grid by clicking objects.",
+    "confidence": 0.95,
+    "evidence": "The top grid has 8 objects with black shapes, and the bottom grid has 8 objects with matching black shapes. The objects are arranged in a way that suggests a matching or alignment task. The agent's actions cause objects to move, indicating interaction is required to achieve alignment."
+   },
+   {
+    "description": "Clear the board by removing all objects or matching them in pairs.",
+    "confidence": 0.7,
+    "evidence": "The board has many objects, and the agent's actions cause them to move. The game has a 'GAME_OVER' state, suggesting failure to complete a task. The board is not cleared in the observed frames."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ClickObject(id=1)",
+   "rationale": "Object 1 is a pink square with a black shape in the top row. It is likely the first object to interact with, as it is in the top-left position and may be part of the matching task. Clicking it may trigger a chain reaction or alignment with the bottom grid."
+  },
+  "uncertainties": [
+   "The exact nature of the matching task is not clear (e.g., is it shape, color, or position matching?).",
+   "It is unclear if the agent is supposed to move objects or just click them."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"click-puzzle\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Match or align the black shapes in the top grid with the corresponding shapes in the bottom grid by clicking objects.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"The top grid has 8 objects with black shapes, and the bottom grid has 8 objects with matching black shapes. The objects are arranged in a way that suggests a matching or alignment task. The agent's actions cause objects to move, indicating interaction is required to achieve alignment.\"\n    },\n    {\n      \"description\": \"Clear the board by removing all objects or matching them in pairs.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The board has many objects, and the agent's actions cause them to move. The game has a 'GAME_OVER' state, suggesting failure to complete a task. The board is not cleared in the observed frames.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ClickObject(id=1)\",\n    \"rationale\": \"Object 1 is a pink square with a black shape in the top row. It is likely the first object to interact with, as it is in the top-left position and may be part of the matching task. Clicking it may trigger a chain reaction or alignment with the bottom grid.\"\n  },\n  \"uncertainties\": [\n    \"The exact nature of the matching task is not clear (e.g., is it shape, color, or position matching?).\",\n    \"It is unclear if the agent is supposed to move objects or just click them.\"\n  ]\n}"
+}

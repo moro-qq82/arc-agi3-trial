@@ -1,0 +1,37 @@
+{
+ "game": "tu93",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 10.6,
+ "usage": {
+  "prompt_tokens": 7908,
+  "total_tokens": 8269,
+  "completion_tokens": 361,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all colored objects (blue, green, red) by touching them in a specific order or pattern.",
+    "confidence": 0.95,
+    "evidence": "Levels are cleared when all colored objects are collected (blue, green, red appear in final frames). The agent's actions consistently change object positions, suggesting collection is the goal. The pattern of object colors (blue, green, red) appears in multiple levels, and their positions change between frames, indicating they are collectible items."
+   },
+   {
+    "description": "Match colors in a specific sequence or pattern to clear the level.",
+    "confidence": 0.7,
+    "evidence": "The presence of multiple colored objects (blue, green, red) and the fact that levels are cleared after specific actions suggest a pattern-based goal. The object colors are not random and appear in a consistent order across levels."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=1)",
+   "rationale": "In the current state (Frame Z), the blue object (color 1) is visible and appears to be the next collectible item. Since the goal is likely to collect all colored objects, touching the blue object is the most logical next step to progress toward the goal."
+  },
+  "uncertainties": [
+   "The exact mechanism of level clearing is not fully understood (e.g., is it collecting all objects, matching colors, or something else?).",
+   "The role of the avatar is unclear since no object appears to be controlled by the player."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all colored objects (blue, green, red) by touching them in a specific order or pattern.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Levels are cleared when all colored objects are collected (blue, green, red appear in final frames). The agent's actions consistently change object positions, suggesting collection is the goal. The pattern of object colors (blue, green, red) appears in multiple levels, and their positions change between frames, indicating they are collectible items.\"\n    },\n    {\n      \"description\": \"Match colors in a specific sequence or pattern to clear the level.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"The presence of multiple colored objects (blue, green, red) and the fact that levels are cleared after specific actions suggest a pattern-based goal. The object colors are not random and appear in a consistent order across levels.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=1)\",\n    \"rationale\": \"In the current state (Frame Z), the blue object (color 1) is visible and appears to be the next collectible item. Since the goal is likely to collect all colored objects, touching the blue object is the most logical next step to progress toward the goal.\"\n  },\n  \"uncertainties\": [\n    \"The exact mechanism of level clearing is not fully understood (e.g., is it collecting all objects, matching colors, or something else?).\",\n    \"The role of the avatar is unclear since no object appears to be controlled by the player.\"\n  ]\n}"
+}

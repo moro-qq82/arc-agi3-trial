@@ -1,0 +1,37 @@
+{
+ "game": "ar25",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 9.4,
+ "usage": {
+  "prompt_tokens": 3117,
+  "total_tokens": 3489,
+  "completion_tokens": 372,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "0",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 11 (dark gray) by touching them in order.",
+    "confidence": 0.95,
+    "evidence": "Object 3 (color 11) is present in all frames and moves vertically. Action 2 consistently moves objects up (dy=+3), suggesting a collect mechanic. The agent has not yet collected all color 11 objects, as seen in Frame Z where object 3 is still present."
+   },
+   {
+    "description": "Reach and interact with the yellow object (color 4) at the bottom right.",
+    "confidence": 0.85,
+    "evidence": "The yellow object (id 4) is stationary and distinct. The agent's actions often move objects vertically, suggesting it may be a target. The agent has not yet interacted with it, as its position and state remain unchanged across frames."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "ReachObject(id=3)",
+   "rationale": "Object 3 (color 11) is the most likely target based on its consistent presence and the agent's vertical movement patterns. The agent has not yet reached it, and its position is changing, indicating it is a dynamic target to be collected."
+  },
+  "uncertainties": [
+   "The exact nature of the 'collect' mechanic is unclear (e.g., is it a simple touch, or does it require a specific sequence?).",
+   "The role of the yellow object (color 4) is ambiguous; it may be a collectible, a blocker, or a key."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"0\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 11 (dark gray) by touching them in order.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Object 3 (color 11) is present in all frames and moves vertically. Action 2 consistently moves objects up (dy=+3), suggesting a collect mechanic. The agent has not yet collected all color 11 objects, as seen in Frame Z where object 3 is still present.\"\n    },\n    {\n      \"description\": \"Reach and interact with the yellow object (color 4) at the bottom right.\",\n      \"confidence\": 0.85,\n      \"evidence\": \"The yellow object (id 4) is stationary and distinct. The agent's actions often move objects vertically, suggesting it may be a target. The agent has not yet interacted with it, as its position and state remain unchanged across frames.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"ReachObject(id=3)\",\n    \"rationale\": \"Object 3 (color 11) is the most likely target based on its consistent presence and the agent's vertical movement patterns. The agent has not yet reached it, and its position is changing, indicating it is a dynamic target to be collected.\"\n  },\n  \"uncertainties\": [\n    \"The exact nature of the 'collect' mechanic is unclear (e.g., is it a simple touch, or does it require a specific sequence?).\",\n    \"The role of the yellow object (color 4) is ambiguous; it may be a collectible, a blocker, or a key.\"\n  ]\n}"
+}

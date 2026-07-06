@@ -1,0 +1,32 @@
+{
+ "game": "cd82",
+ "condition": "image_annot",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 8.2,
+ "usage": {
+  "prompt_tokens": 4824,
+  "total_tokens": 5135,
+  "completion_tokens": 311,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 0 (white) and color 15 (purple) by touching them in a specific order.",
+    "confidence": 0.95,
+    "evidence": "In Frame A, objects of color 0 and 15 are present. In Frame B, some have moved. In Frame clear1_pre, the board is cleared after an action. In Frame Z, objects of color 0 and 15 are still present, suggesting they are the target. The action statistics show that actions 1-4 change many cells, while action 6 moves objects horizontally, indicating object manipulation is key."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=0)",
+   "rationale": "In Frame Z, objects of color 0 (white) are still present and appear to be the primary target. Touching all color 0 objects is a high-confidence subgoal that aligns with the game's apparent collect-and-clear mechanic. This action is likely to trigger a level-clear condition, as seen in previous frames."
+  },
+  "uncertainties": [
+   "The exact role of the avatar is unclear; it may be implied by the object movements.",
+   "The game might require a specific order of touching colors, but the evidence is insufficient to confirm this."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 0 (white) and color 15 (purple) by touching them in a specific order.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"In Frame A, objects of color 0 and 15 are present. In Frame B, some have moved. In Frame clear1_pre, the board is cleared after an action. In Frame Z, objects of color 0 and 15 are still present, suggesting they are the target. The action statistics show that actions 1-4 change many cells, while action 6 moves objects horizontally, indicating object manipulation is key.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=0)\",\n    \"rationale\": \"In Frame Z, objects of color 0 (white) are still present and appear to be the primary target. Touching all color 0 objects is a high-confidence subgoal that aligns with the game's apparent collect-and-clear mechanic. This action is likely to trigger a level-clear condition, as seen in previous frames.\"\n  },\n  \"uncertainties\": [\n    \"The exact role of the avatar is unclear; it may be implied by the object movements.\",\n    \"The game might require a specific order of touching colors, but the evidence is insufficient to confirm this.\"\n  ]\n}"
+}

@@ -1,0 +1,37 @@
+{
+ "game": "ka59",
+ "condition": "image_plain",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "latency_s": 7.6,
+ "usage": {
+  "prompt_tokens": 3303,
+  "total_tokens": 3610,
+  "completion_tokens": 307,
+  "prompt_tokens_details": null
+ },
+ "parsed": {
+  "game_type": "collect",
+  "avatar": "none",
+  "goal_hypotheses": [
+   {
+    "description": "Collect all objects of color 14 (the small dark gray squares) by touching them.",
+    "confidence": 0.95,
+    "evidence": "Objects of color 14 are present in all frames and their positions change after actions. The agent has performed actions that move objects, suggesting they are collectible. The game is likely a collection puzzle."
+   },
+   {
+    "description": "Touch all objects of color 4 (the small purple squares) in a specific order.",
+    "confidence": 0.7,
+    "evidence": "Objects of color 4 are present and their positions change after actions. The agent has performed actions that move objects, suggesting they are part of a sequence or puzzle."
+   }
+  ],
+  "next_subgoal": {
+   "dsl": "TouchAll(color=14)",
+   "rationale": "The agent has been moving objects of color 14, and they are the only objects that appear to be changing position in a way that suggests they are collectible. Touching all of them is likely the goal."
+  },
+  "uncertainties": [
+   "The avatar is not clearly identified; it may be implied by the agent's actions.",
+   "The game might have a different goal, such as aligning objects or solving a sequence."
+  ]
+ },
+ "raw": "{\n  \"game_type\": \"collect\",\n  \"avatar\": \"none\",\n  \"goal_hypotheses\": [\n    {\n      \"description\": \"Collect all objects of color 14 (the small dark gray squares) by touching them.\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Objects of color 14 are present in all frames and their positions change after actions. The agent has performed actions that move objects, suggesting they are collectible. The game is likely a collection puzzle.\"\n    },\n    {\n      \"description\": \"Touch all objects of color 4 (the small purple squares) in a specific order.\",\n      \"confidence\": 0.7,\n      \"evidence\": \"Objects of color 4 are present and their positions change after actions. The agent has performed actions that move objects, suggesting they are part of a sequence or puzzle.\"\n    }\n  ],\n  \"next_subgoal\": {\n    \"dsl\": \"TouchAll(color=14)\",\n    \"rationale\": \"The agent has been moving objects of color 14, and they are the only objects that appear to be changing position in a way that suggests they are collectible. Touching all of them is likely the goal.\"\n  },\n  \"uncertainties\": [\n    \"The avatar is not clearly identified; it may be implied by the agent's actions.\",\n    \"The game might have a different goal, such as aligning objects or solving a sequence.\"\n  ]\n}"
+}
